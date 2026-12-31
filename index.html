@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abacus · Watch, practice, calculate</title>
+<title>Learn Abacus · Calculator and tutorial</title>
 <style>
 :root{--ink:#183d36;--sub:#586d65;--rust:#aa4328;--paper:#f6f5ef;--line:#d7ded5;--white:#fffefa;--sage:#edf3ed}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{color:inherit;font:inherit;border:none;background:none;padding:0;cursor:pointer}input{cursor:text}button{font-weight:550;transition:background .15s,color .15s}button:disabled{opacity:.35;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #d88662;outline-offset:3px}[hidden]{display:none!important}p,h1,h2,h3{margin:0}header,.row,nav,.brand,.between,.group,.foot,.tabs{display:flex;align-items:center}header,.between,.foot{justify-content:space-between}header{height:80px;max-width:1140px;margin:0 auto;border-bottom:1px solid var(--line);padding:0 14px}.brand,h1,h2{font:normal 30px/1.15 Georgia,serif;letter-spacing:-.036em}.brand{gap:10px;font-size:27px}.brand svg{width:35px}nav{gap:32px}nav button{font-size:16px;color:var(--sub);padding:9px 0;position:relative}nav button[aria-pressed=true]{color:var(--ink)}nav button[aria-pressed=true]:after{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--rust);content:''}nav button:hover,.quiet:hover,.link:hover{color:var(--rust)}
 main{margin:clamp(12px,3.5vh,40px) auto;width:min(94%,940px)}#desk{border:1px solid var(--line);background:var(--white);border-radius:23px;padding:22px 32px 20px;box-shadow:0 4px 14px #263e2904;display:flex;flex-direction:column;min-height:555px;height:clamp(555px,calc(93dvh - 90px),840px)}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--rust);margin:0 0 5px}.group,.row{gap:10px}.pill,.primary,.quiet,.circle{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 19px;border:1px solid var(--line);border-radius:50px;white-space:nowrap;font-size:15px}.primary{background:var(--ink);color:white;border-color:transparent;min-width:118px}.primary:hover{background:#296453}.pill:hover:not(:disabled),.circle:hover:not(:disabled){background:var(--sage)}.quiet{border-color:transparent;color:var(--sub);padding:8px 10px}.circle{width:43px;height:43px;padding:0;font-size:21px}.link{color:#286451;font-size:15px;padding:6px 0}.between{gap:12px}.barTop{min-height:57px}.barTop .pill{font-size:14px;padding:9px 15px}.heading{min-width:0}#title{font-size:clamp(26px,3vw,38px);text-align:left;font-weight:400;line-height:1.16;letter-spacing:-.025em;font-family:Georgia,serif;overflow-wrap:anywhere;max-width:100%}#title:hover{color:#306f59}#title:after{content:'⌄';font:normal 19px system-ui;padding-left:9px;color:#688075}#title.long{font-size:22px}
 #scene{position:relative;flex:1;min-height:0;width:100%;margin:12px auto 4px}#board,#hands{display:block;position:absolute;width:100%;height:100%;left:0;top:0}#hands{pointer-events:none}#board{touch-action:manipulation;user-select:none}#board [data-bead]{cursor:pointer}#board [data-bead]:hover path:first-child{stroke:#ac482c;stroke-width:2px}#board text{font-family:inherit}
-#readout{display:flex;gap:12px;align-items:baseline;justify-content:center;margin:3px auto 0;color:var(--sub);font-size:15px}#value{font-weight:650;font-size:21px;color:var(--ink)}#remain{font-weight:550;color:var(--rust)}#caption{min-height:76px;text-align:center;display:grid;place-items:center;padding:10px 0;position:relative}#sentence{font-size:clamp(20px,1.85vw,25px);line-height:1.3;max-width:38ch;font-weight:480;letter-spacing:-.02em;text-wrap:balance}#foot{border-top:1px solid #e5e7df;padding-top:17px;gap:10px;min-height:62px}.foot{position:relative}.foot .center{position:absolute;left:50%;transform:translateX(-50%)}.small{font-size:14px;color:var(--sub)}#autoplay{font-size:17px}.dots{letter-spacing:2px}#picker h1{font-size:44px;margin:24px 0 10px}#picker{padding:12px 0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;text-align:left;padding:22px;display:flex;flex-direction:column;gap:16px;transition:transform .16s}.card:hover{border-color:#93a99b;transform:translateY(-3px)}.card strong{font:normal 25px Georgia,serif;letter-spacing:-.03em}.card .art{width:100%;height:142px;border-radius:12px;background:#f2f3eb;display:grid;place-items:center;font:normal 38px Georgia,serif}.card .small{min-height:45px;font-weight:400;font-size:16px}.card .link{margin-top:auto}.art svg{width:90%;height:110px}
+#readout{display:flex;gap:12px;align-items:baseline;justify-content:center;margin:3px auto 0;color:var(--sub);font-size:15px}#value{font-weight:650;font-size:21px;color:var(--ink)}#remain{font-weight:550;color:var(--rust)}#caption{min-height:76px;text-align:center;display:grid;place-items:center;padding:10px 0;position:relative}#sentence{font-size:clamp(20px,1.85vw,25px);line-height:1.3;max-width:38ch;font-weight:480;letter-spacing:-.02em;text-wrap:balance}#foot{border-top:1px solid #e5e7df;padding-top:17px;gap:10px;min-height:62px}.foot{position:relative}.foot .center{position:absolute;left:50%;transform:translateX(-50%)}.small{font-size:14px;color:var(--sub)}#autoplay{font-size:17px}.dots{letter-spacing:2px}
 dialog{width:min(92vw,480px);padding:24px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:20px;max-height:82dvh;box-shadow:0 20px 60px #152f2922}dialog::backdrop{background:#193c3959;backdrop-filter:blur(4px)}dialog .circle{flex-shrink:0}dialog h2{font-size:28px}#inside{margin-top:20px}#inside button.item{display:flex;text-align:left;padding:14px 9px;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e6e8df;width:100%}.item.active,.item:hover{background:var(--sage)}.item span+span{font-size:14px;color:var(--sub)}#inside p{margin:18px 0;line-height:1.5}#inside summary{cursor:pointer;font-size:17px;font-weight:600;padding:12px 0}#inside .row{flex-wrap:wrap}#inside .between{margin:15px 0}.selected{background:var(--sage);border-color:#63957e}
-#edit{display:flex;align-items:center;gap:8px}#edit input{padding:12px;width:100%;min-width:0;border:1px solid #a7b8aa;background:white;border-radius:11px;font-size:21px}#edit .primary{min-width:80px}#error{color:#a33c23}#insight{padding:18px 0 0;text-align:center;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center}#insight .eyebrow{margin-bottom:13px}#insight p{font-size:22px;text-wrap:balance}#insight .group{margin:15px auto}#insight .small{margin-top:8px}#insight table{border-spacing:4px;font-size:16px}td,th{padding:6px;background:#eff1e8;border-radius:5px}td.hot{background:#13594d;color:white}#insight .table{overflow:auto;max-width:100%}.success{color:#0c7056}.bad{color:var(--rust)}
+#insight{padding:18px 0 0;text-align:center;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center}#insight .eyebrow{margin-bottom:13px}#insight p{font-size:22px;text-wrap:balance}#insight .group{margin:15px auto}#insight .small{margin-top:8px}#insight table{border-spacing:4px;font-size:16px}td,th{padding:6px;background:#eff1e8;border-radius:5px}td.hot{background:#13594d;color:white}#insight .table{overflow:auto;max-width:100%}.success{color:#0c7056}.bad{color:var(--rust)}
 @media(max-height:730px){header{height:63px}main{margin:11px auto}#desk{height:calc(100dvh - 90px);min-height:500px;padding:14px 24px}#caption{min-height:60px}#foot{padding-top:12px}#scene{margin:4px 0}}
-@media(max-width:700px){header{height:65px;padding:0 16px}.brand{font-size:22px;gap:6px}.brand svg{width:29px}nav{gap:18px}nav button{font-size:14px}main{margin:12px auto;width:95%}#desk{border-radius:17px;padding:16px 14px;height:clamp(495px,calc(100dvh - 98px),720px)}#title{font-size:24px}#title.long{font-size:17px}.barTop .pill{font-size:13px;padding:8px 10px}.barTop .group{gap:5px}.circle{height:38px;width:38px}.foot .group{gap:5px}.pill,.primary,.quiet{font-size:14px;padding:10px 12px}.primary{min-width:84px}#foot{padding-top:12px}.foot .center{position:static;transform:none}.foot .group:empty{display:none}.cards{grid-template-columns:1fr;gap:13px;margin-top:18px}.card{display:grid;grid-template-columns:90px auto;align-items:center;gap:8px 15px;padding:15px}.card .art{grid-row:1/4;height:110px;font-size:25px}.card strong{font-size:22px}.card .small{min-height:auto;font-size:14px}.card .link{padding:0}#picker{padding:0 4px}#picker h1{font-size:35px}#scene{margin:12px auto 0}#sentence{font-size:20px}#caption{min-height:95px}.eyebrow{font-size:10px}.between{gap:7px}.barTop .quiet{padding:6px}#value{font-size:19px}dialog{padding:18px}#insight p{font-size:19px}}
+@media(max-width:700px){header{height:65px;padding:0 16px}.brand{font-size:22px;gap:6px}.brand svg{width:29px}nav{gap:18px}nav button{font-size:14px}main{margin:12px auto;width:95%}#desk{border-radius:17px;padding:16px 14px;height:clamp(495px,calc(100dvh - 98px),720px)}#title{font-size:24px}#title.long{font-size:17px}.barTop .pill{font-size:13px;padding:8px 10px}.barTop .group{gap:5px}.circle{height:38px;width:38px}.foot .group{gap:5px}.pill,.primary,.quiet{font-size:14px;padding:10px 12px}.primary{min-width:84px}#foot{padding-top:12px}.foot .center{position:static;transform:none}.foot .group:empty{display:none}#scene{margin:12px auto 0}#sentence{font-size:20px}#caption{min-height:95px}.eyebrow{font-size:10px}.between{gap:7px}.barTop .quiet{padding:6px}#value{font-size:19px}dialog{padding:18px}#insight p{font-size:19px}}
 @media(max-width:470px){.brand span{display:none}nav{gap:21px}.foot .pill{padding:8px 10px}.foot .quiet{padding:7px 5px}#desk{padding:14px 10px}.foot .primary{min-width:77px}.foot .group{gap:4px}.barTop .circle{width:34px;height:34px}#foot{gap:4px}.foot .circle{height:34px;width:34px}.foot .quiet{font-size:13px}}
 @media(max-width:365px){nav{gap:12px}.foot .circle{width:30px;height:30px}.foot .primary{padding:9px;min-width:68px}#foot button{font-size:12px}.foot .pill{padding:8px}}
 
@@ -25,21 +25,78 @@ body.only #board{visibility:hidden}body.only #readout,body.only #caption{display
 .motionChoice small{display:block;font-size:13px;font-weight:400;line-height:1.4;color:#50645c;margin-top:4px}
 .motionChoice[aria-pressed=true]{border-color:#217769;background:#eff8f3}
 .motionChoice[aria-pressed=true] b{background:#14564b;color:white}
-#technique{display:block;color:#096558;background:#e8f3ed;padding:5px 11px;margin:0 0 6px;border-radius:20px;font-size:14px;font-weight:600;text-align:left}
-#technique[hidden]{display:none}
+
 .motionChoice{justify-content:space-between;padding:10px 13px}
 .motionChoice em{font-size:13px;font-style:normal;white-space:nowrap;color:#246456}
 .motionChoice[aria-pressed=true] em{font-weight:700}
 .motionChoice:disabled{opacity:.58}
 body.only.result #readout{display:flex}
 body.only.result #remain:empty{display:none}
-@media(max-width:480px){#technique{font-size:12px;padding:4px 9px}.motionChoice{padding:9px;font-size:15px}.motionChoice small{font-size:12px}}
+@media(max-width:480px){.motionChoice{padding:9px;font-size:15px}.motionChoice small{font-size:12px}}
+
+#edit{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}
+#expr{min-width:0;flex:1;border:1px solid #b9cbc2;border-radius:13px;background:white;padding:7px 16px;font-size:26px;font-weight:500;line-height:1.3}
+#expr:focus{outline:2px solid #287367;outline-offset:-2px}
+#ops{display:flex;gap:3px;background:#edf2ed;border-radius:13px;padding:4px}
+#ops button,#run{font-size:22px;border-radius:10px;width:46px;line-height:1}
+#ops button:hover{background:#dce8df}
+#run{background:var(--ink);color:white;width:60px;border-radius:13px}
+#run:hover{background:#286354}
+#error{color:#a33c23;font-size:14px}
+#error:not(:empty){margin-bottom:10px}
+#tools{display:flex;align-items:center;gap:16px}
+#edit{min-width:0;flex:1;margin:0}
+#edit[hidden]~.barTop{flex:1;min-width:0}
+#edit:not([hidden])~.barTop{min-height:0}
+#edit:not([hidden])~.barTop .heading{display:none}
+#error:not(:empty){margin-top:6px}
+@media(max-width:700px){
+ #tools:has(#edit:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto 46px;gap:10px 7px}
+ #edit:not([hidden]){display:contents}
+ #expr{grid-column:1/3}
+ #tools #run{width:46px;grid-area:1/3;height:44px}
+ #ops{grid-column:1;width:min(100%,205px);height:39px}
+ #ops button{flex:1;min-width:0}
+ #edit:not([hidden])~.barTop{grid-column:2/4;justify-self:end}
+}
+
+#inside.prefs{margin-top:22px}
+.prefs .setting,.prefs .switch,#inside.prefs button.item{display:flex;justify-content:space-between;align-items:center;min-height:58px;border-top:1px solid var(--line);padding:10px 0;font-size:16px;font-weight:500;gap:10px}
+#inside.prefs button.item{color:#146859;min-height:44px;padding-bottom:0}
+#inside.prefs #speeds{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:#edf1ed;border-radius:12px;padding:4px;margin:10px 0 18px}
+#speeds button{font-weight:550;font-size:14px;padding:10px 0;border-radius:9px}
+#speeds button:hover{background:#dae6de}
+#speeds button.selected{background:var(--ink);color:white}
+.setting .group{gap:0;background:#edf1ed;padding:3px;border-radius:12px}
+.setting output{width:42px;text-align:center}
+.setting .circle{background:white;width:34px;height:34px;border-radius:9px}
+@media(max-width:700px){
+ #edit{gap:5px;margin-bottom:10px}
+ #expr{font-size:19px;padding:0 9px;height:44px;border-radius:10px}
+ #ops{gap:0;padding:2px;border-radius:10px}
+ #ops button,#run{width:clamp(28px,8.6vw,42px);font-size:19px}
+ #run{width:40px;border-radius:10px}
+ #speeds button{font-size:12px}
+
+ .barTop .pill{font-size:12px;padding:8px}
+}
+@media(max-width:370px){.barTop{gap:3px}.barTop .pill{padding:7px 5px;font-size:11px}#expr{font-size:17px;padding:0 6px}}
+#inside.prefs #technique{min-height:58px;padding:10px 0;color:var(--ink)}
+#technique span+span{color:#146859;text-align:right}
+@media(max-width:360px){#inside.prefs .setting,#inside.prefs .switch,#inside.prefs button.item{font-size:14px}#speeds button{font-size:11px}}
 </style>
-<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#183d36" stroke-width="2.6" stroke-linecap="round"><path d="M7 4v32M20 4v32M33 4v32M2 16H38"/><path d="M4 9h6M17 10h6M30 8h6M4 23h6M4 31h6M30 28h6" stroke-width="6.5"/><path d="M17 22h6M17 30h6" stroke="#ce5533" stroke-width="6.5"/></g></svg><span>Abacus</span></div><nav><button data-mode="watch">Watch</button><button data-mode="practice">Practice</button><button data-mode="calc">Calculator</button></nav></header>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#183d36" stroke-width="2.6" stroke-linecap="round"><path d="M7 4v32M20 4v32M33 4v32M2 16H38"/><path d="M4 9h6M17 10h6M30 8h6M4 23h6M4 31h6M30 28h6" stroke-width="6.5"/><path d="M17 22h6M17 30h6" stroke="#ce5533" stroke-width="6.5"/></g></svg><span>Abacus</span></div><nav><button data-mode="calc">Calculator</button><button data-mode="watch">Tutorial</button></nav></header>
 <main>
-<section id="picker" hidden></section>
+
 <section id="desk">
-<div class="between barTop"><div class="heading"><div class="eyebrow" id="label"></div><button id="technique" hidden aria-haspopup="dialog"></button><button id="title"></button></div><div class="group"><button class="pill" id="progress"></button><button class="circle dots" id="options" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button></div></div>
+<div id="tools"><form id="edit" autocomplete="off">
+<input id="expr" aria-label="Calculation" aria-describedby="error" maxlength="55" placeholder="8 + 7" spellcheck="false" enterkeyhint="go">
+<div id="ops"><button type="button" aria-label="Add">+</button><button type="button" aria-label="Subtract">−</button><button type="button" aria-label="Multiply">×</button><button type="button" aria-label="Divide">/</button></div>
+<button id="run" aria-label="Calculate" title="Calculate (Enter)">=</button>
+</form>
+
+<div class="between barTop"><div class="heading"><div class="eyebrow" id="label"></div><button id="title"></button></div><div class="group"><button class="pill" id="progress"></button><button class="circle dots" id="options" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button></div></div>
+</div><div id="error" role="alert"></div>
 <div id="scene"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg><canvas id="hands" aria-hidden="true"></canvas></div>
 <div id="readout"><span id="value"></span><span id="remain"></span></div>
 <div id="caption" aria-live="polite"><div id="operation" class="small" hidden></div><div id="sentence"></div></div>
@@ -196,18 +253,14 @@ function layout(){
  pitch=rods.length===5?104:rods.length<=7?90:76;const width=pitch*rods.length+76+(banks.length-1)*24
  extra=(width-760)/2
  banks.forEach(({start,end},i)=>{for(let j=start;j<=end;j++)rods[j].x=38+pitch*(j+.5)+24*i-extra})
- board.setAttribute('viewBox',[-extra,data.split?-40:0,width,(data.split?40:0)+(settings.rest?467:365)].join(' '))
- if(mode!=='practice'&&!settings.only){
-  const inset=100
+ board.setAttribute('viewBox',[-extra,data.split?-40:0,width,(data.split?40:0)+467].join(' '))
+ if(!settings.only){
+  const inset=window.innerWidth<=700?16:100
   board.setAttribute('viewBox',[-extra-inset,data.split?-40:0,width+2*inset,data.split?510:470].join(' '))
  }
  board.setAttribute('aria-label',rods.length+' rods. White dot marks the answer units.')
 
-
-
- 
 }
-
 
 function draw(before,after=before,m=null,t=1,show=false){
  lastDraw=[before,after,m,t,show]
@@ -225,7 +278,7 @@ function draw(before,after=before,m=null,t=1,show=false){
    let y=Y(a,i)+(Y(b,i)-Y(a,i))*r,on=i?i<=digit(now[k],p)%5:digit(now[k],p)>=5
    const target=outline,tm=target?.move
    const hit=target&&tm.bank===k&&tm.p===p&&i===contact(target)
-   html+=`<g ${interactive?`data-bead="${i}" data-bank="${k}" data-place="${p}"`:''} transform="translate(${x} ${y}) scale(${1+(pitch-76)/105} 1)"><path d="M-29 0L-15 -12Q-13 -13 13 -13L16 -12L29 0L15 12Q12 13 -13 13L-16 12Z" fill="${on?active?'#da5633':'#317565':'#cdbfa3'}"/><path d="M-28 0H28L15 11H-15Z" fill="#421900" opacity=".13"/><path d="M-18 -6L-12 -10H10" stroke="white" opacity=".45" stroke-width="2" fill="none"/>${hit?'<rect x="-33" y="-13" width="66" height="26" fill="transparent" rx="10" stroke="#c34708" stroke-width="3.5"/><path d="M-48 -6L-37 0L-48 6Z" fill="#c34708"/>':''}</g>`
+   html+=`<g transform="translate(${x} ${y}) scale(${1+(pitch-76)/105} 1)"><path d="M-29 0L-15 -12Q-13 -13 13 -13L16 -12L29 0L15 12Q12 13 -13 13L-16 12Z" fill="${on?active?'#da5633':'#317565':'#cdbfa3'}"/><path d="M-28 0H28L15 11H-15Z" fill="#421900" opacity=".13"/><path d="M-18 -6L-12 -10H10" stroke="white" opacity=".45" stroke-width="2" fill="none"/>${hit?'<rect x="-33" y="-13" width="66" height="26" fill="transparent" rx="10" stroke="#c34708" stroke-width="3.5"/><path d="M-48 -6L-37 0L-48 6Z" fill="#c34708"/>':''}</g>`
   }
  }
 
@@ -568,7 +621,7 @@ function hands3(first,from,to,t,show){
  const cw=Math.round(rect.width*dpr),ch=Math.round(rect.height*dpr)
  if(handCanvas.width!==cw||handCanvas.height!==ch){handCanvas.width=cw;handCanvas.height=ch}
  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch)
- if(!settings.hands||(!show&&!settings.rest&&!settings.only))return
+
  ctx.translate(cw/2-380*scale,ch/2-(view.y+view.height/2)*scale);ctx.scale(scale,scale)
  px=1.75
  for(const side of [-1,1]){
@@ -587,10 +640,10 @@ function hands3(first,from,to,t,show){
    q.parts=src.parts.map((part,n)=>part.map((value,k)=>k<2?value.map((v,i)=>mix(v,dest.parts[n][k][i],f)):value))
   }else q=handPose(side,first,before,after,t,show,true)
   const {parts,roll,thumb,finger,amount,x,y,s,rot}=q
-  if(!settings.rest&&!amount&&!settings.only)continue
+
   renderHand(parts,roll,q.mask??(1<<(thumb?5:finger)),amount)
   ctx.save();ctx.translate(x,y);ctx.scale(side*s,s);ctx.rotate(rot)
-  ctx.globalAlpha=settings.rest||settings.only?1:amount
+  ctx.globalAlpha=1
   ctx.shadowColor='rgba(20,44,41,.26)';ctx.shadowBlur=scale*6;ctx.shadowOffsetY=scale*4
   ctx.drawImage(surface,-center/px,-center/px,size/px,size/px)
   ctx.restore()
@@ -636,18 +689,17 @@ function handPose(side,first,before,after,t,show,guide){
   }
   return {parts,roll,thumb,finger,amount,x,y,s,rot}
 }
-const settings={hands:true,arrows:true,speed:1,rest:true,level:0,hide:false,get only(){return mode==='calc'&&this.hide}}
+const settings={arrows:true,speed:1,level:0,hide:false,get only(){return mode==='calc'&&this.hide}}
 function saveView(){
- try{localStorage.setItem('abacus.view.v1',JSON.stringify([settings.speed,settings.rest]))}catch{}
+ try{localStorage.setItem('abacus.view.v1',JSON.stringify([settings.speed]))}catch{}
 }
 try{
- const [speed,rest]=JSON.parse(localStorage.getItem('abacus.view.v1')||'[]')
+ const [speed]=JSON.parse(localStorage.getItem('abacus.view.v1')||'[]')
  if([.5,1,1.5,2,4,6,8].includes(speed))settings.speed=speed
- if(typeof rest==='boolean')settings.rest=rest
 
 }catch{}
-let mode='watch',data,session,outline=null,interactive=false,task=null,focusMove=null,whyPage=-1,frame=0,animation=null,pending=0
-let visitedCalc=false,sessions={},observer=new ResizeObserver(()=>{if(lastDraw&&!$('desk').hidden&&!animation)draw(...lastDraw)})
+let mode='watch',data,session,outline=null,focusMove=null,whyPage=-1,frame=0,animation=null,pending=0
+let sessions={},observer=new ResizeObserver(()=>{if(lastDraw&&!$('desk').hidden&&!animation)draw(...lastDraw)})
 observer.observe($('scene'))
 const topics=chapters.flatMap(([name,items],c)=>items.map(([title,expr,pick,art],p)=>({title,expr,pick,art,c,p,name})))
 const current=()=>focusMove?.s||null
@@ -732,7 +784,7 @@ function arrange(s,level){
   for(const {rows} of phases)handPlan(rows,emit,head,level)
   return stage
  })
- // Watch and Practice link explanations to the original digit groups.
+ // Tutorial links explanations to the original digit groups.
  if(!level)s.groups=s.base.map(g=>({...g,moves:g.moves.map(z=>individual.get(z))}))
  s.moves=seq(s.groups)
 }
@@ -795,20 +847,6 @@ function techniques(){
  })
  box.append(item('How competitors move','Clips and guides →',study))
 }
-function addSettings(box){
- if(mode!=='calc')return
- box.append(item('Technique',methods[strength()][0]+' →',techniques))
- const only=button('handsOnly','',()=>{
-  settings.hide=!settings.hide
-  if(settings.hide)settings.hands=true
-  document.body.classList.toggle('only',settings.only)
-  layout();if(lastDraw)draw(...lastDraw)
-  options()
- },'switch')
- only.setAttribute('role','switch');only.setAttribute('aria-checked',settings.only)
- only.innerHTML='<span>Hide abacus</span><i></i>'
- box.append(only)
-}
 function study(){
  const box=modal('How competitors move')
  const rows=[
@@ -839,7 +877,6 @@ function makeSession(expr,topic=null,dec=false,setup=false){
  const d=lesson(expr,dec),pick=topic?.pick
  let groups=setup||pick==='setup'?[d.setup]:pick==='last'?[d.steps.at(-1)]:typeof pick==='number'?[d.steps[pick]]:d.steps
 
-
  const moves=seq(groups)
  const entry={d,topic,groups,moves,idx:0,setup:!!(setup||pick==='setup'),pad:0}
  arrange(entry,0)
@@ -848,15 +885,16 @@ function makeSession(expr,topic=null,dec=false,setup=false){
 function openMode(id){
  halt();close();mode=id
  document.body.classList.toggle('only',settings.only)
- $('technique').hidden=mode!=='calc'
- $('technique').textContent=methods[strength()][0]+' ⌄'
+
  whyPage=-1;outline=null;lastDraw=null
  for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',el.dataset.mode===mode)
- $('desk').hidden=id==='practice'&&!task;$('picker').hidden=!$('desk').hidden
- if($('desk').hidden)return menu()
- session=mode==='practice'?task.session:sessions[id]
+ session=sessions[id]
  data=session.d
- if(mode!=='practice')arrange(session,strength())
+ $('edit').hidden=id!=='calc'
+ $('title').hidden=id==='calc'
+ $('error').textContent=''
+ if(id==='calc')expr.value=displayExpr()
+ arrange(session,strength())
  padding=session.pad;layout();paint()
 }
 function button(id,text,action,cls='pill',aria=''){
@@ -874,12 +912,12 @@ function foot(left,center,right){
 function close(){if($('modal').open)$('modal').close()}
 function modal(title){
  if(animation&&!animation.paused){
-  const was=animation;togglePlay()
-  if(mode==='practice')$('modal').addEventListener('close',()=>{if(was===animation&&animation.paused)togglePlay()},{once:true})
+  togglePlay()
+
  }
  clearTimeout(pending)
  $('dialogTitle').textContent=title
- const c=$('inside');c.replaceChildren()
+ const c=$('inside');c.className='';c.replaceChildren()
  if(!$('modal').open)$('modal').showModal()
  $('modal').scrollTop=0
  return c
@@ -905,16 +943,33 @@ function library(){
   box.append(section)
  })
 }
-function edit(){
- const box=modal('Enter your numbers')
- box.innerHTML='<form id="edit"><input id="expr" maxlength="55" aria-label="Calculation" placeholder="Try 8 + 7" autocomplete="off"><button class="primary">Show →</button></form><p id="error" role="alert"></p><div class="eyebrow">Examples</div><div id="samples" class="row"></div><p class="small">Use +, −, × or ÷. A single number works too.</p>'
- $('expr').value=session.d.equation
- const submit=val=>{
-  try{sessions.calc=makeSession(val);openMode('calc')}catch(e){$('error').textContent=e.message}
+const expr=$('expr'),displayExpr=()=>data.equation.replace(/÷/g,'/').replace(/−/g,'-')
+$('edit').onsubmit=e=>{
+ e.preventDefault()
+ try{
+  sessions.calc=makeSession(expr.value)
+  expr.blur()
+  openMode('calc')
+ }catch(err){$('error').textContent=err.message;expr.focus()}
+}
+expr.oninput=()=>{$('error').textContent=''}
+expr.onkeydown=e=>{
+ if(e.key==='Escape'){expr.value=displayExpr();expr.oninput();expr.blur()}
+ if(e.key==='='){e.preventDefault();$('edit').requestSubmit()}
+}
+for(const b of $('ops').children){
+ b.onmousedown=e=>e.preventDefault()
+ b.onclick=()=>{
+  const mark=b.textContent==='−'?'-':b.textContent
+  const pos=expr.value.search(/[+−×xX*÷/-]/)
+  let start=expr.selectionStart,end=expr.selectionEnd,insert=' '+mark+' '
+  if(pos>=0&&start===end){
+   start=pos;end=pos+1;insert=mark
+  }
+  expr.setRangeText(insert,start,end,'end')
+  if(pos>=0&&insert===mark)expr.setSelectionRange(end,expr.value.length)
+  expr.focus();expr.oninput()
  }
- $('edit').onsubmit=e=>{e.preventDefault();submit($('expr').value)}
- for(const val of ['99','6789','6789 − 99','6789 + 21','342','4 + 3','8 + 7','12 − 7','437 × 123','1764 ÷ 37'])$('samples').append(button('',val,()=>submit(val)))
- $('expr').focus();$('expr').select()
 }
 function calcTimeline(){
  const box=modal('Moves')
@@ -941,7 +996,7 @@ function timeline(){
  if(mode==='calc')return calcTimeline()
 
  const c=modal('Steps')
- if(mode==='watch')c.append(item('All demonstrations','Browse →',library),item('Use these numbers','Calculator →',()=>{visitedCalc=true;sessions.calc=makeSession(data.equation);openMode('calc')}))
+ if(mode==='watch')c.append(item('All demonstrations','Browse →',library),item('Use these numbers','Calculator →',()=>{sessions.calc=makeSession(data.equation);openMode('calc')}))
  
  const transfers=session.groups.flatMap(s=>s.events)
  if(transfers.length){
@@ -968,35 +1023,60 @@ function timeline(){
 }
 function options(){
  const box=modal('Settings')
- addSettings(box)
- const row=document.createElement('div');row.className='row'
- row.id='speeds';const speed=document.createElement('p');speed.textContent='Playback speed'
- for(const n of [.5,1,1.5,2,4,6,8])row.append(button('',n+'×',()=>{settings.speed=n;saveView();options()},'pill'+(n===settings.speed?' selected':'')))
- box.append(speed,row)
- const controls=group()
- controls.style.margin='20px 0'
- const minus=button('less','−',()=>resize(-1),'circle','Remove two rods'),plus=button('more','+',()=>resize(1),'circle','Add two rods')
- minus.disabled=session.pad<=0;plus.disabled=rods.length>=21
- controls.append(minus,document.createTextNode(rods.length+' rods'),plus);box.append(controls)
- function resize(v){session.pad+=v;padding=session.pad;layout();if(lastDraw)draw(...lastDraw);options()}
- for(const [key,label] of [['hands','Show hands'],['arrows','Carry and borrow arrows']]){
-  const toggle=button(key+'Toggle','',()=>{
-   settings[key]=!settings[key]
-   if(!settings.hands){settings.hide=false;document.body.classList.remove('only')}
-   layout();if(lastDraw)draw(...lastDraw)
-   options()
-  },'switch')
-  toggle.setAttribute('role','switch');toggle.setAttribute('aria-checked',settings[key])
-  toggle.innerHTML='<span>'+label+'</span><i></i>'
-  box.append(toggle)
+ box.className='prefs'
+ const speeds=document.createElement('div')
+ speeds.id='speeds'
+ speeds.setAttribute('role','group')
+ speeds.setAttribute('aria-label','Playback speed')
+ for(const n of [.5,1,1.5,2,4,6,8]){
+  const b=button('',n+'×',()=>{
+   settings.speed=n;saveView()
+   for(const x of speeds.children){
+    x.classList.toggle('selected',x===b)
+    x.setAttribute('aria-pressed',x===b)
+   }
+  },n===settings.speed?'selected':'')
+  b.setAttribute('aria-pressed',n===settings.speed)
+  speeds.append(b)
  }
- if(settings.hands)box.append(item('Hands at rest',settings.rest?'Visible':'Hidden',()=>{settings.rest=!settings.rest;saveView();layout();if(lastDraw)draw(...lastDraw);options()}))
- if(mode==='calc'&&data.div)box.append(item(data.decimal?'Use whole groups':'Continue into decimals','→',()=>{sessions.calc=makeSession(data.equation,null,!data.decimal);openMode('calc')}))
- if(mode!=='practice')box.append(item('Start again','↻',()=>{close();seek(0)}),item('How to use the board','→',help))
+ box.append('Playback speed',speeds)
+ if(mode==='calc'){
+  const choice=item('Technique',methods[strength()][0]+'  ›',techniques)
+  choice.id='technique'
+  choice.setAttribute('aria-haspopup','dialog')
+  box.append(choice)
+ }
+ const line=document.createElement('div'),count=document.createElement('output')
+ line.className='setting'
+ const minus=button('less','−',()=>resize(-1),'circle','Remove two rods'),plus=button('more','+',()=>resize(1),'circle','Add two rods')
+ line.append('Rods',group(minus,count,plus));box.append(line)
+ function redraw(){layout();if(lastDraw)draw(...lastDraw)}
+ function update(){
+  minus.disabled=session.pad<=0;plus.disabled=rods.length>=21
+  count.textContent=rods.length
+ }
+ function resize(v){session.pad+=v;padding=session.pad;redraw();update()}
+ update()
+ function toggle(id,label,value,action){
+  const b=button(id,'',()=>{value=!value;b.setAttribute('aria-checked',value);action(value)},'switch')
+  b.setAttribute('role','switch');b.setAttribute('aria-checked',value)
+  b.innerHTML='<span>'+label+'</span><i></i>'
+  box.append(b)
+ }
+ toggle('arrowsToggle','Carry and borrow arrows',settings.arrows,v=>{settings.arrows=v;redraw()})
+ if(mode==='calc'){
+  toggle('handsOnly','Hide abacus',settings.hide,v=>{
+   settings.hide=v;document.body.classList.toggle('only',v);redraw()
+  })
+  if(data.div)toggle('decimal','Decimal answer',!!data.decimal,v=>{
+   sessions.calc=makeSession(data.equation,null,v);openMode('calc')
+  })
+ }
+ box.append(item('How to use the board','→',help))
 }
 function help(){
  const c=modal('The basics')
- const tips=['The white dot marks the ones.','Beads against the bar count.','A top bead is worth five lower beads.','Tap the heading to change the example.','Tap the step count to replay a move.','Use × and ÷ with whole numbers.','You can use up to 11 whole digits.']
+ const tips=['The white dot marks the ones.','Beads against the bar count.','A top bead is worth five lower beads.','Type a calculation and press Enter.','Tap the step count to replay a move.','Use × and / with whole numbers.','You can use up to 11 whole digits.']
  let i=0
  const render=()=>{c.replaceChildren();const p=document.createElement('p');p.textContent=tips[i];c.append(p,group(button('','Back',()=>{i--;render()}),button('',i===tips.length-1?'Done':'Next →',()=>{if(++i===tips.length)close();else render()},'primary')));c.querySelector('button').disabled=i===0}
  render()
@@ -1017,7 +1097,7 @@ function message(text,state=''){
 function title(label,text,action,progress,onProgress){
  $('label').hidden=mode==='calc';$('label').textContent=label;$('title').textContent=text;$('title').onclick=action
  $('title').className=text.length>18?'long':''
- $('title').title=mode==='watch'?'Choose a demonstration':mode==='calc'?'Edit calculation':'Choose a game'
+ $('title').title='Choose a demonstration'
  $('progress').textContent=progress;$('progress').onclick=onProgress
 }
 function directBead(z){
@@ -1044,14 +1124,14 @@ function motionProgress(beats,idx){
  return beats.length?'Move '+Math.min(beats.filter(b=>b.start<idx).length+1,beats.length)+' of '+beats.length:'Steps'
 }
 function paint(){
- if(mode==='practice')return practicePaint()
- interactive=false;outline=null
+
+ outline=null
  const {f,finished,now}=prepare(),{topic:t,idx,moves,groups}=session
  const beats=batches(),pair=finished?null:batchAt(idx)
  document.body.classList.toggle('result',finished&&mode==='calc')
  const label=t?t.title:session.setup?'Setup':data.div?'Division':data.multi?'Multiplication':'Calculator'
  const display=t&&!data.op?'Make '+numberText(t.expr):session.setup?'Set up '+data.equation:data.equation
- title(label,display,mode==='watch'?library:edit,mode==='calc'||groups.length===1?motionProgress(beats,idx):'Step '+(f?f.n+1:1)+' of '+groups.length,timeline)
+ title(label,display,library,mode==='calc'||groups.length===1?motionProgress(beats,idx):'Step '+(f?f.n+1:1)+' of '+groups.length,timeline)
  let cue=finished?session.setup?'The numbers are in place.':data.div?fmt(now.main)+' groups. '+fmt(now.right)+' left.':(t&&typeof t.pick==='number'?'The total is ':'The answer is ')+fmt(now.main)+'.':direct(f)
  if(t&&!idx&&!finished){
   cue=({0:'Push one bead up to the bar.',1:'Push the third bead up.',2:'Move the top bead down for 5.',3:'Start with 2 hundreds.',4:'Put 2 in the ones column.',5:'Push two more beads up.',6:'Add 5 first. Then give back 2.',7:'Take away 3 ones.',8:'Take away 5 first.',9:'Push two lower beads down.',10:'Take away 5 first.',11:'Add 3 ones before you borrow.',12:'Start by making 9 ones.'})[topics.indexOf(t)]||cue
@@ -1064,14 +1144,14 @@ function paint(){
  back.disabled=idx===0
  const auto=button('autoplay',finished?'↻':'▶',()=>{if(finished)seek(0);playMove(true)},'circle',finished?'Watch again':'Play')
  const why=button('why','Why?',()=>{whyPage=0;paint()},'pill')
- const practice=strength()?button('restart','Replay',()=>{seek(0);playMove(true)},'quiet'):button('try','Try it',()=>tryMove(session,mode),'quiet')
+
  const next=button('next',finished?(mode==='watch'?'Next topic →':session.setup?'Calculate →':'Restart'):'Next →',()=>{
   if(!finished)return playMove(false)
   if(mode==='watch')return chooseTopic(topics[(topics.indexOf(t)+1)%topics.length])
   if(session.setup){sessions.calc=makeSession(data.equation,null,data.decimal);return openMode('calc')}
   seek(0)
  },'primary')
- foot(group(back,auto),group(why),group(...(f?[practice,next]:[next])))
+ foot(group(back,auto),group(why),group(next))
  if(f&&whyPage>=0)renderWhy(f)
  if(!f)why.onclick=()=>help()
  draw(now,now,finished?null:pair?.z.move)
@@ -1169,178 +1249,20 @@ function playMove(auto=false,until=0,single=false,last=null){
  },true,link)
 }
 $('options').onclick=options
-$('technique').onclick=techniques
-const lessonsForQuiz=[0,1,2,3,5,6,7,9,10,11,12,14,15,17,18,19,20,21]
-const buildTargets=[7,40,47,39,104,85,203,7.5,12.4,91.25]
-const games=[
- ['Next move','Tap the bead that comes next.','Start quiz','quiz'],
- ['Make the number','Move any bead to match the target.','Play','build'],
- ['Find a friend','Find the missing part of 5 or 10.','Play','friends']
-]
-function art(type){
- if(type==='build')return '<span style="color:var(--rust)">47</span>'
- if(type==='friends')return '<span>7 + <span style="color:var(--rust)">?</span></span>'
- return '<svg viewBox="0 0 160 100"><path d="M44 10v80M80 10v80M116 10v80" stroke="#b1a17e" stroke-width="4"/><path d="M24 36H136" stroke="#20483c" stroke-width="7"/><circle cx="80" cy="36" r="2.5" fill="white"/>'+[[44,19],[80,25],[116,19],[44,75],[80,48],[80,64],[116,75]].map(([x,y])=>'<path transform="translate('+x+' '+y+')" d="M-16 0L-7 -7H7L16 0L7 7H-7Z" fill="'+(x===80?'#d85835':'#c5b494')+'"/>').join('')+'</svg>'
-}
-function menu(){
- $('picker').innerHTML='<div class="eyebrow">Practice</div><h1>Pick a game.</h1><div class="cards"></div>'
- games.forEach(([title,sub,action,id])=>{
-  const b=button(id,'',()=>startGame(id),'card')
-  b.innerHTML='<span class="art">'+art(id)+'</span><strong>'+title+'</strong><span class="small">'+sub+'</span><span class="link">'+action+' →</span>'
-  $('picker').querySelector('.cards').append(b)
- })
-}
-function gameHome(){task=null;openMode('practice')}
-function startGame(kind,round=0,score=0,previous=null){
- let session=makeSession('0')
- task={kind,round,score,session,won:false,hint:false,mistake:false,history:[]}
- if(kind==='quiz'){
-  session=task.session=makeSession(topics[lessonsForQuiz[round]].expr,topics[lessonsForQuiz[round]])
-  const k=(round===0?0:round%session.moves.length)
-  task.at=k
- }else if(kind==='build'){
-  task.target=Math.round(buildTargets[round]*S)
-  task.now=previous||{main:0,left:0,right:0}
- }else{
-  task.total=round<3?5:10
-  task.base=[2,4,3,7,2,6,8,5,1,9][round]
-  task.now={main:task.base*S,left:0,right:0}
- }
- openMode('practice')
-}
-function tryMove(source,from){
- task={kind:'retry',session:source,from,at:Math.min(source.idx,source.moves.length-1),won:false,hint:false}
- openMode('practice')
-}
-function finishTry(){
- const {from,at}=task
- sessions[from].idx=at+1;task=null;openMode(from)
-}
-function practicePaint(){
- const q=task,quiz=['retry','quiz'].includes(q.kind)
- const count=q.kind==='quiz'?lessonsForQuiz.length:10
- interactive=!q.won&&q.kind!=='friends';outline=null
- $('insight').hidden=true;$('caption').hidden=false
- let words,heading,tag,now=q.now
- focusMove=null
- if(quiz){
-  const f=session.moves[q.at],z=f.z,m=z.move
-  focusMove=f;now=q.won?z.to:z.from
-  const k=m.bank,t=fmt(z.to[k])
-  tag=q.kind==='retry'?'Try it yourself':'Next move'
-  heading=data.equation
-  words=data.split?'Make '+t+' in the '+({main:'middle',left:'left section',right:'right section'}[k])+'.':'Make '+t+' in one move.'
-  if(q.hint&&!q.won){outline=z;words=moveText(z)}
-  if(q.won)words=delta(z)+'. '+'That’s it.'
- }else if(q.kind==='build'){
-  tag='Make the number';heading='Make '+fmt(q.target)
-  words=q.won?'You made '+fmt(q.target)+' in '+q.history.length+' move'+(q.history.length===1?'':'s')+'.':'Tap a bead to move it.'
-  if(q.hint&&!q.won){
-   for(let p=6;p>=2;p--)if(digit(q.now.main,p)!==digit(q.target,p)){
-    words='Put '+digit(q.target,p)+' in the '+places[p]+' column.';break
-   }
-  }
- }else{
-  tag='Find a friend';heading=q.base+' + '+(q.won?q.total-q.base:'?')+' = '+q.total
-  words=q.won?'They make '+q.total+'.':'Pick the missing number.'
- }
- title(tag,heading,gameHome,q.kind==='retry'?'Practice':(q.round+1)+' / '+count,gameHome)
- if(q.kind==='retry'){
-  $('progress').textContent='Return';$('progress').onclick=()=>{const from=q.from;task=null;openMode(from)}
- }
- message(words,q.won?'success':'')
- if(q.won){
-  const end=q.round===count-1
-  const again=button('reset','Retry',()=>{q.won=false;q.shown=false;q.hint=false;if(q.kind==='build')q.now=q.history.pop();if(q.kind==='friends')q.now={main:q.base*S,left:0,right:0};paint()},'quiet')
-  const done=button('next',q.kind==='retry'?'Continue →':end?'Results →':'Next →',()=>{
-   if(q.kind==='retry')return finishTry()
-   const score=q.score+(!q.mistake&&!q.shown?1:0)
-   if(end)return results(score,count)
-   startGame(q.kind,q.round+1,score,q.now)
-  },'primary')
-  foot(group(again),group(),group(done))
- }else if(quiz){
-  const show=button('show','Show me',()=>answerQuiz(true),'pill');show.disabled=!!animation
-  foot(group(button('exitGame','← Games',gameHome,'quiet')),group(button('hint',q.hint?'Hide hint':'Hint',()=>{q.mistake=true;q.hint=!q.hint;paint()},'quiet')),group(show))
- }else if(q.kind==='build'){
-  const undo=button('undo','Undo',()=>{q.now=q.history.pop();paint()},'pill')
-  undo.disabled=!q.history.length
-  foot(group(button('exitGame','← Games',gameHome,'quiet')),group(undo),group(button('hint','Hint',()=>{q.hint=true;q.mistake=true;paint()},'pill')))
- }else{
-  const answer=q.total-q.base
-  const values=Array.from({length:q.total-1},(_,i)=>i+1).filter(x=>x!==answer)
-  const options=[answer,...Array.from({length:3},(_,i)=>values[(i+q.round)%values.length])].sort((x,y)=>x-y)
-  foot(group(button('exitGame','← Games',gameHome,'quiet')),group(),group(...options.map(n=>button('friend'+n,n,()=>friend(n),'circle'))))
- }
- draw(now)
-}
-function results(score,count){
- const c=modal('Round complete')
- const p=document.createElement('p')
- p.textContent=score+' of '+count+' solved without help.'
- c.append(p,group(button('','All games',gameHome),button('','Play again',()=>startGame(task.kind),'primary')))
-}
-function friend(n){
- if(animation||task.won)return
- const q=task
- if(n+q.base!==q.total){q.mistake=true;return message(q.base+' + '+n+' makes '+(q.base+n)+'. Try again.','bad')}
- const moves=seq(lesson(q.base+' + '+n).steps.slice(1))
- function play(i){
-  const z=moves[i].z
-  message(delta(z))
-  animate(z,()=>{q.now=z.to;if(i+1<moves.length)return play(i+1);q.won=true;paint()})
- }
- play(0)
-}
-function answerQuiz(show){
- if(animation||task.won)return
- const z=session.moves[task.at].z
- outline=null;interactive=false
- if(show){task.mistake=true;task.shown=true}
- message(moveText(z))
- animate(z,()=>{
-  if(show){task.hint=true;paint();message('Now try the same move.');return}
-  task.won=true;paint()
- })
-}
-function beadMove(state,k,p,i){
- const n=state[k],d=digit(n,p),lo=d%5
- const amount=i===0?(d>=5?-1:1):i<=lo?i-1-lo:i-lo
- const delta=amount*(i?1:5)*10**p
- const up=i?amount>0:amount<0
- return {from:state,to:{...state,[k]:n+delta},move:{bank:k,p,k:amount,upper:i===0,up,who:i&&up?'Thumb':'Index finger'}}
-}
-function tapBead(el){
- if(!interactive||animation||!el)return
- const p=+el.dataset.place,k=el.dataset.bank,i=+el.dataset.bead
- if(task.kind==='build'){
-  const z=beadMove(task.now,k,p,i)
-  task.hint=false;message(delta(z))
-  animate(z,()=>{task.history.push(task.now);task.now=z.to;task.won=task.now.main===task.target;paint()},false)
- }else{
-  const z=session.moves[task.at].z,m=z.move
-  if(m.p===p&&m.bank===k&&contact(z)===i)return answerQuiz(false)
-  task.mistake=true
-  if(k!==m.bank)return message('Use the “'+nameBank(m.bank)+'” section.','bad')
-  const tried=beadMove(z.from,k,p,i)
-  const v=fmt(tried.to[k])
-  message('That makes '+v+'. '+(p!==m.p?'Try the '+places[m.p]+' rod.':'Try a different bead.'),'bad')
- }
-}
-board.onclick=e=>tapBead(e.target.closest('[data-bead]'))
+
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
  const id=b.dataset.mode
- if(id==='practice')return gameHome()
- if(id===mode)return id==='watch'?library():edit()
+
+ if(id===mode){if(id==='watch')library();return}
  openMode(id)
- if(id==='calc'&&!visitedCalc){visitedCalc=true;edit()}
+
 }
 document.addEventListener('keydown',e=>{
- if($('modal').open||$('desk').hidden||e.repeat)return
+ if(e.target===expr||$('modal').open||e.repeat)return
  const id={ArrowLeft:'back',ArrowRight:'next',' ':animation?'pause':'autoplay'}[e.key]
  if(id&&$(id)&&!(e.key===' '&&e.target.tagName==='BUTTON')){e.preventDefault();$(id).click()}
 })
-sessions.watch=makeSession('8 + 7',topics[7])
-sessions.calc=makeSession('1764 ÷ 37')
-openMode('watch')
+sessions.watch=makeSession(topics[0].expr,topics[0])
+sessions.calc=makeSession('1764 / 37')
+openMode('calc')
 </script></html>
