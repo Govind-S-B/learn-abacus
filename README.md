@@ -2,7 +2,7 @@
 
 [Open Learn Abacus](https://govind-s-b.github.io/learn-abacus/)
 
-Type a number or calculation and press Enter or **=**. Use **Next** to see one move at a time, or press Play to watch the whole calculation.
+Type a number or calculation and press **Enter**. Use **Next** to see one move at a time, or press Play to watch the whole calculation.
 
 - Try `8 + 7`, `12 - 7`, `437 x 123` or `1764 / 37`.
 - Open **Settings → Technique** to compare three ways of moving the beads.
