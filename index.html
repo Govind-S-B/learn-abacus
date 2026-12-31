@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abacus · Watch, practice, calculate</title>
+<style>
+:root{--ink:#183d36;--sub:#586d65;--rust:#aa4328;--paper:#f6f5ef;--line:#d7ded5;--white:#fffefa;--sage:#edf3ed}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.44 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{color:inherit;font:inherit;border:none;background:none;padding:0;cursor:pointer}input{cursor:text}button{font-weight:550;transition:background .15s,color .15s}button:disabled{opacity:.35;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #d88662;outline-offset:3px}[hidden]{display:none!important}p,h1,h2,h3{margin:0}header,.row,nav,.brand,.between,.group,.foot,.tabs{display:flex;align-items:center}header,.between,.foot{justify-content:space-between}header{height:80px;max-width:1140px;margin:0 auto;border-bottom:1px solid var(--line);padding:0 14px}.brand,h1,h2{font:normal 30px/1.15 Georgia,serif;letter-spacing:-.036em}.brand{gap:10px;font-size:27px}.brand svg{width:35px}nav{gap:32px}nav button{font-size:16px;color:var(--sub);padding:9px 0;position:relative}nav button[aria-pressed=true]{color:var(--ink)}nav button[aria-pressed=true]:after{position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--rust);content:''}nav button:hover,.quiet:hover,.link:hover{color:var(--rust)}
+main{margin:clamp(12px,3.5vh,40px) auto;width:min(94%,940px)}#desk{border:1px solid var(--line);background:var(--white);border-radius:23px;padding:22px 32px 20px;box-shadow:0 4px 14px #263e2904;display:flex;flex-direction:column;min-height:555px;height:clamp(555px,calc(93dvh - 90px),840px)}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--rust);margin:0 0 5px}.group,.row{gap:10px}.pill,.primary,.quiet,.circle{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 19px;border:1px solid var(--line);border-radius:50px;white-space:nowrap;font-size:15px}.primary{background:var(--ink);color:white;border-color:transparent;min-width:118px}.primary:hover{background:#296453}.pill:hover:not(:disabled),.circle:hover:not(:disabled){background:var(--sage)}.quiet{border-color:transparent;color:var(--sub);padding:8px 10px}.circle{width:43px;height:43px;padding:0;font-size:21px}.link{color:#286451;font-size:15px;padding:6px 0}.between{gap:12px}.barTop{min-height:57px}.barTop .pill{font-size:14px;padding:9px 15px}.heading{min-width:0}#title{font-size:clamp(26px,3vw,38px);text-align:left;font-weight:400;line-height:1.16;letter-spacing:-.025em;font-family:Georgia,serif;overflow-wrap:anywhere;max-width:100%}#title:hover{color:#306f59}#title:after{content:'⌄';font:normal 19px system-ui;padding-left:9px;color:#688075}#title.long{font-size:22px}
+#scene{position:relative;flex:1;min-height:0;width:100%;margin:12px auto 4px}#board,#hands{display:block;position:absolute;width:100%;height:100%;left:0;top:0}#hands{pointer-events:none}#board{touch-action:manipulation;user-select:none}#board [data-bead]{cursor:pointer}#board [data-bead]:hover path:first-child{stroke:#ac482c;stroke-width:2px}#board text{font-family:inherit}
+#readout{display:flex;gap:12px;align-items:baseline;justify-content:center;margin:3px auto 0;color:var(--sub);font-size:15px}#value{font-weight:650;font-size:21px;color:var(--ink)}#remain{font-weight:550;color:var(--rust)}#caption{min-height:76px;text-align:center;display:grid;place-items:center;padding:10px 0;position:relative}#sentence{font-size:clamp(20px,1.85vw,25px);line-height:1.3;max-width:38ch;font-weight:480;letter-spacing:-.02em;text-wrap:balance}#foot{border-top:1px solid #e5e7df;padding-top:17px;gap:10px;min-height:62px}.foot{position:relative}.foot .center{position:absolute;left:50%;transform:translateX(-50%)}.small{font-size:14px;color:var(--sub)}#autoplay{font-size:17px}.dots{letter-spacing:2px}#picker h1{font-size:44px;margin:24px 0 10px}#picker{padding:12px 0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;text-align:left;padding:22px;display:flex;flex-direction:column;gap:16px;transition:transform .16s}.card:hover{border-color:#93a99b;transform:translateY(-3px)}.card strong{font:normal 25px Georgia,serif;letter-spacing:-.03em}.card .art{width:100%;height:142px;border-radius:12px;background:#f2f3eb;display:grid;place-items:center;font:normal 38px Georgia,serif}.card .small{min-height:45px;font-weight:400;font-size:16px}.card .link{margin-top:auto}.art svg{width:90%;height:110px}
+dialog{width:min(92vw,480px);padding:24px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:20px;max-height:82dvh;box-shadow:0 20px 60px #152f2922}dialog::backdrop{background:#193c3959;backdrop-filter:blur(4px)}dialog .circle{flex-shrink:0}dialog h2{font-size:28px}#inside{margin-top:20px}#inside button.item{display:flex;text-align:left;padding:14px 9px;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #e6e8df;width:100%}.item.active,.item:hover{background:var(--sage)}.item span+span{font-size:14px;color:var(--sub)}#inside p{margin:18px 0;line-height:1.5}#inside summary{cursor:pointer;font-size:17px;font-weight:600;padding:12px 0}#inside .row{flex-wrap:wrap}#inside .between{margin:15px 0}.selected{background:var(--sage);border-color:#63957e}
+#edit{display:flex;align-items:center;gap:8px}#edit input{padding:12px;width:100%;min-width:0;border:1px solid #a7b8aa;background:white;border-radius:11px;font-size:21px}#edit .primary{min-width:80px}#error{color:#a33c23}#insight{padding:18px 0 0;text-align:center;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center}#insight .eyebrow{margin-bottom:13px}#insight p{font-size:22px;text-wrap:balance}#insight .group{margin:15px auto}#insight .small{margin-top:8px}#insight table{border-spacing:4px;font-size:16px}td,th{padding:6px;background:#eff1e8;border-radius:5px}td.hot{background:#13594d;color:white}#insight .table{overflow:auto;max-width:100%}.success{color:#0c7056}.bad{color:var(--rust)}
+@media(max-height:730px){header{height:63px}main{margin:11px auto}#desk{height:calc(100dvh - 90px);min-height:500px;padding:14px 24px}#caption{min-height:60px}#foot{padding-top:12px}#scene{margin:4px 0}}
+@media(max-width:700px){header{height:65px;padding:0 16px}.brand{font-size:22px;gap:6px}.brand svg{width:29px}nav{gap:18px}nav button{font-size:14px}main{margin:12px auto;width:95%}#desk{border-radius:17px;padding:16px 14px;height:clamp(495px,calc(100dvh - 98px),720px)}#title{font-size:24px}#title.long{font-size:17px}.barTop .pill{font-size:13px;padding:8px 10px}.barTop .group{gap:5px}.circle{height:38px;width:38px}.foot .group{gap:5px}.pill,.primary,.quiet{font-size:14px;padding:10px 12px}.primary{min-width:84px}#foot{padding-top:12px}.foot .center{position:static;transform:none}.foot .group:empty{display:none}.cards{grid-template-columns:1fr;gap:13px;margin-top:18px}.card{display:grid;grid-template-columns:90px auto;align-items:center;gap:8px 15px;padding:15px}.card .art{grid-row:1/4;height:110px;font-size:25px}.card strong{font-size:22px}.card .small{min-height:auto;font-size:14px}.card .link{padding:0}#picker{padding:0 4px}#picker h1{font-size:35px}#scene{margin:12px auto 0}#sentence{font-size:20px}#caption{min-height:95px}.eyebrow{font-size:10px}.between{gap:7px}.barTop .quiet{padding:6px}#value{font-size:19px}dialog{padding:18px}#insight p{font-size:19px}}
+@media(max-width:470px){.brand span{display:none}nav{gap:21px}.foot .pill{padding:8px 10px}.foot .quiet{padding:7px 5px}#desk{padding:14px 10px}.foot .primary{min-width:77px}.foot .group{gap:4px}.barTop .circle{width:34px;height:34px}#foot{gap:4px}.foot .circle{height:34px;width:34px}.foot .quiet{font-size:13px}}
+@media(max-width:365px){nav{gap:12px}.foot .circle{width:30px;height:30px}.foot .primary{padding:9px;min-width:68px}#foot button{font-size:12px}.foot .pill{padding:8px}}
+
+.switch{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 0;font-size:17px;gap:10px;text-align:left}.switch i{width:45px;height:26px;background:#b1bdb5;border-radius:19px;display:block;padding:3px;flex:none}.switch i:after{content:'';display:block;width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002;transition:transform .2s}.switch[aria-checked=true] i{background:#11715e}.switch[aria-checked=true] i:after{transform:translateX(19px)}.levels{margin:8px 0}.levels .pill{padding:9px 12px;font-size:14px}.levels .selected{background:var(--ink);color:white}#inside .levels+p,#inside .switch+p{margin:10px 0 19px}.settingsDemo{border-bottom:1px solid var(--line)}#options{font-size:19px;letter-spacing:0}
+body.only #board{visibility:hidden}body.only #readout,body.only #caption{display:none}body.only #scene{margin:0}body.only #hands{pointer-events:none}
+#inside .levels{display:flex;flex-wrap:wrap;gap:6px}#inside .levels button{font-size:13px;padding:8px 10px}
+#inside #speeds{flex-wrap:wrap;gap:5px}#speeds button{padding:9px 11px}
+@media(max-width:480px){#compare{font-size:12px;padding:5px}#foot:has(#compare) .primary{font-size:13px;padding:9px 8px}.barTop .group{flex-shrink:0}.barTop .eyebrow{font-size:9px}}
+.motionLevels{display:grid;gap:6px;margin:10px 0}
+.motionChoice{display:flex;align-items:center;gap:13px;text-align:left;padding:11px;border-radius:14px;border:1px solid #e1e5de;background:transparent;font-size:16px}
+.motionChoice b{border-radius:50%;width:28px;height:28px;display:grid;place-items:center;background:#eff0eb;flex:none}
+.motionChoice small{display:block;font-size:13px;font-weight:400;line-height:1.4;color:#50645c;margin-top:4px}
+.motionChoice[aria-pressed=true]{border-color:#217769;background:#eff8f3}
+.motionChoice[aria-pressed=true] b{background:#14564b;color:white}
+#technique{display:block;color:#096558;background:#e8f3ed;padding:5px 11px;margin:0 0 6px;border-radius:20px;font-size:14px;font-weight:600;text-align:left}
+#technique[hidden]{display:none}
+.motionChoice{justify-content:space-between;padding:10px 13px}
+.motionChoice em{font-size:13px;font-style:normal;white-space:nowrap;color:#246456}
+.motionChoice[aria-pressed=true] em{font-weight:700}
+.motionChoice:disabled{opacity:.58}
+body.only.result #readout{display:flex}
+body.only.result #remain:empty{display:none}
+@media(max-width:480px){#technique{font-size:12px;padding:4px 9px}.motionChoice{padding:9px;font-size:15px}.motionChoice small{font-size:12px}}
+</style>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#183d36" stroke-width="2.6" stroke-linecap="round"><path d="M7 4v32M20 4v32M33 4v32M2 16H38"/><path d="M4 9h6M17 10h6M30 8h6M4 23h6M4 31h6M30 28h6" stroke-width="6.5"/><path d="M17 22h6M17 30h6" stroke="#ce5533" stroke-width="6.5"/></g></svg><span>Abacus</span></div><nav><button data-mode="watch">Watch</button><button data-mode="practice">Practice</button><button data-mode="calc">Calculator</button></nav></header>
+<main>
+<section id="picker" hidden></section>
+<section id="desk">
+<div class="between barTop"><div class="heading"><div class="eyebrow" id="label"></div><button id="technique" hidden aria-haspopup="dialog"></button><button id="title"></button></div><div class="group"><button class="pill" id="progress"></button><button class="circle dots" id="options" aria-label="Settings" title="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></button></div></div>
+<div id="scene"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg><canvas id="hands" aria-hidden="true"></canvas></div>
+<div id="readout"><span id="value"></span><span id="remain"></span></div>
+<div id="caption" aria-live="polite"><div id="operation" class="small" hidden></div><div id="sentence"></div></div>
+<div id="insight" hidden></div>
+<div class="foot" id="foot"></div>
+</section>
+</main>
+<dialog id="modal"><div class="between"><h2 id="dialogTitle"></h2><button id="close" class="circle" aria-label="Close">×</button></div><div id="inside"></div></dialog>
+<script>
+const $=id=>document.getElementById(id), S=10000, fmt=n=>String(n/S), digit=(n,p)=>p<0?0:Math.floor(n/10**p)%10
+const places=['ten-thousandths','thousandths','hundredths','tenths','ones','tens','hundreds','thousands','ten-thousands','hundred-thousands','millions','ten-millions','hundred-millions','billions','ten-billions']
+function lesson(input,decimal=false){
+ const m=input.replace(/[−–]/g,'-').replace(/[xX×]/g,'*').replace(/÷/g,'/').trim().match(/^(\d*\.?\d+)(?:\s*([+*/-])\s*(\d*\.?\d+))?$/)
+ if(!m)throw Error('Enter a number or one calculation, like 23 × 4.')
+ const [,u,op,v='0']=m,a=Math.round(+u*S),b=Math.round(+v*S)
+ if([u,v].some(t=>(t.split('.')[1]||'').length>4)||Math.max(a,b)>=1e15)throw Error('Use up to eleven whole digits and four decimal places.')
+ if(op==='-'&&a<b)throw Error('Try a subtraction with a nonnegative answer.')
+ if((op==='*'||op==='/')&&(a%S||b%S))throw Error('Use whole numbers for multiplication and division.')
+ if(op==='/'&&!b)throw Error('Choose a divisor greater than zero.')
+ if(op==='*'&&a*(b/S)>=1e15||op==='+'&&a+b>=1e15)throw Error('The result needs more than eleven whole digits.')
+ let bank='main',state={main:0,left:0,right:0},n=0,steps=[],hint='',q=0,rem=0,stage
+ function use(k){bank=k;n=state[k]}
+ function group(title,action,pair){
+  hint="";stage={start:{...state},end:{...state},title,action,pair,n,before:n,moves:[],events:[]}
+  steps.push(stage)
+ }
+ function record(title,desc,rule,reason,move){
+  move.bank=bank
+  const from={...state}
+  state[bank]=n
+  stage.hint=hint;stage.moves.push({title,desc,rule,reason,move,n,from,to:{...state}})
+  stage.n=state.main;stage.end={...state}
+ }
+ function change(p,d,rule='Direct move',why='',carry=''){
+  if(!d)return
+  const w=10**p,x=digit(n,p),y=x+d,sign=Math.sign(d),amt=Math.abs(d),dir=d>0?'Add':'Subtract'
+  if(y>=10||y<0){
+   const first=stage.moves.length,friend=10-amt
+   const note=why+' '+amt+' and '+friend+' make 10. '+(d>0?'Remove '+friend+' here, then carry 1 to the left.':'Add '+friend+' here, then borrow 1 from the left.')+' '+dir+' '+fmt(amt*w)+' = '+(d>0?'−':'＋')+fmt(friend*w)+(d>0?' + ':' − ')+fmt(10*w)+'.'
+   change(p,-sign*friend,'Big friends · 10',note,carry)
+   stage.events.push({p,sign,x,amt,first,bank,at:stage.moves.length,explain:sign>0?
+    x+' + '+amt+' = '+y+'. Leave '+(y-10)+' on the '+places[p]+' rod and add 1 to the '+places[p+1]+' rod.':
+    x+' is less than '+amt+'. Borrow 1 from the '+places[p+1]+' rod. That gives you 10 more on the '+places[p]+' rod, so '+(10+x)+' − '+amt+' = '+(10+y)+'.'})
+   const event=stage.events.at(-1)
+   change(p+1,sign,'Big friends · 10',note,d>0?'Carry':'Borrow')
+   event.last=stage.moves.length-1
+   return
+  }
+  let hi=Math.floor(y/5)-Math.floor(x/5),lo=y%5-x%5
+  if(hi*lo<0){
+   rule=rule.startsWith('Big')?'Big and small friends':'Small friends · 5'
+   why+=' '+amt+' and '+(5-amt)+' make 5. '+dir+' '+fmt(5*w)+', then '+(d>0?'remove ':'add ')+fmt((5-amt)*w)+'.'
+  }
+  const changeId={}
+  for(const [upper,k] of [[true,hi],[false,lo]]){
+   if(!k)continue
+   const delta=k*(upper?5:1)*w,up=upper?k<0:k>0,who=!upper&&up?'Thumb':'Index finger'
+   n+=delta
+   const desc=(p>4?'Left ':'Right ')+who.toLowerCase()+' '+(up?'↑':'↓')+'  ·  '+(upper?'Upper bead':Math.abs(k)+' lower bead'+(Math.abs(k)>1?'s':''))+' on the '+places[p]+' rod'
+   record((carry?carry+' · ':'')+(delta>0?'+':'−')+fmt(Math.abs(delta))+'  →  '+fmt(n),desc,rule,
+    [why,'Each '+(upper?'upper':'lower')+' bead here is worth '+fmt(w*(upper?5:1))+'.'].join(' '),{p,upper,k,up,who,changeId})
+  }
+ }
+ function apply(num,sign,mode,split=false){
+  for(let p=14;p>=0;p--){
+   const d=digit(num,p)
+   if(!d)continue
+   if(split)group((mode==='Place value'?'Set ':sign>0?'Add ':'Subtract ')+fmt(d*10**p),d+' on the '+places[p]+' rod')
+   change(p,d*sign,mode)
+  }
+ }
+ const multi=op==='*',div=op==='/',split=multi||div
+ let setup=null
+ if(split){
+  group('Set the inputs','')
+  use('left');apply(b,1,'Place value')
+  use('right');apply(a,1,'Place value')
+  use('main')
+  setup=steps.pop()
+  setup.setup=true
+ }else{
+  apply(a,1,'Place value',true)
+  if(op)apply(b,op==='+'?1:-1,'Direct move',true)
+ }
+ if(multi){
+  for(let i=4;i<=14;i++)for(let j=14;j>=4;j--){
+   const x=digit(a,i),y=digit(b,j),part=x*y*10**(i+j-4)
+   if(!part)continue
+   group(x+' × '+y+' = '+x*y,'+'+fmt(part),[i-4,j-4])
+   stage.x=x;stage.y=y;stage.amount=part
+   hint=fmt(x*10**i)+' × '+fmt(y*10**j)+' = '+fmt(part)
+   apply(part,1,'Multiplication')
+  }
+ }
+ if(div){
+  const divisor=b/S
+  for(let p=14;p>=(decimal?0:4)&&state.right;p--){
+   const w=10**p,t=Math.floor(state.right/(divisor*w))
+   if(!t)continue
+   use('main')
+   group('Write '+t+' in '+places[p],'−'+fmt(t*w*divisor))
+   stage.qDigit=t;stage.place=p;stage.amount=t*w*divisor
+   q+=t*w
+   hint=fmt(t*w)+' × '+divisor+' = '+fmt(stage.amount)
+   change(p,t,'Place the answer digit')
+   use('right');apply(stage.amount,-1,'Division')
+  }
+  rem=state.right
+ }
+ if(!steps.length){use('main');group(div?'No whole groups':'Zero','Keep the answer clear')}
+ for(const s of steps){
+  for(const e of s.events){
+   for(let j=e.first;j<=e.last;j++)s.moves[j].move.exchange=e
+   s.moves[e.at].move.transfer=e
+  }
+ }
+ const equation=fmt(a)+(op?' '+({'*':'×','/':'÷','+':'+','-':'−'}[op])+' '+fmt(b):'')
+ return {steps,equation,op,a:fmt(a),b:fmt(b),rem,setup,multi,div,split,answer:state.main,decimal}
+}
+const board=$('board')
+function Y(d,i){return i===0?(d>=5?141:93):189+(i-1)*27+(i>d%5?45:0)}
+let pitch=76,extra=0,rods=[],banks=[],padding=0,lastDraw
+function isLeft(m){return m.side?m.side===-1:m.bank==='left'||m.bank==='main'&&m.p>4}
+function X(p,k='main'){return rods.find(r=>r.k===k&&r.p===p)?.x??380}
+function rodName(p){
+ if(p>=0&&p<=8)return ['.0001','.001','.01','.1','Ones','Tens','100','1,000','10,000'][p]
+ return '10'+String(p-4).split('').map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join('')
+}
+function rodLayout(pad=padding){
+ const rods=[],banks=[];let paddingHere=pad
+ const spans={left:[4,4],main:[4,4],right:[4,4]}
+ for(const s of [data.setup,...data.steps])if(s)for(const {move:m} of s.moves){
+  const a=spans[m.bank];a[0]=Math.min(a[0],m.p);a[1]=Math.max(a[1],m.p)
+ }
+ let [lo,hi]=spans.main
+
+ if(!data.split&&/^\d{5,11}$/.test(data.a)){lo=Math.min(4,lo)-paddingHere;hi=Math.max(hi,4+data.a.length-1)+paddingHere}
+ else if(!data.split){const r=Math.min(10,Math.max(2,hi-4,4-lo)+paddingHere);lo=4-r;hi=4+r}
+ else{hi=Math.max(5,hi)+paddingHere;lo-=paddingHere}
+
+ function add(k,name,min,max){
+  const start=rods.length
+  for(let p=max;p>=min;p--)rods.push({p,k})
+  banks.push({k,name,start,end:rods.length-1})
+ }
+ if(data.split)add('left',data.div?'Divide by':'Times',4,spans.left[1])
+ add('main',data.div?'Answer':data.multi?'Total':'',lo,hi)
+ if(data.split)add('right',data.div?'Left over':'Number',spans.right[0],spans.right[1])
+ if(rods.length<5)return rodLayout(pad+1)
+ return {rods,banks}
+}
+function layout(){
+ ;({rods,banks}=rodLayout())
+ pitch=rods.length===5?104:rods.length<=7?90:76;const width=pitch*rods.length+76+(banks.length-1)*24
+ extra=(width-760)/2
+ banks.forEach(({start,end},i)=>{for(let j=start;j<=end;j++)rods[j].x=38+pitch*(j+.5)+24*i-extra})
+ board.setAttribute('viewBox',[-extra,data.split?-40:0,width,(data.split?40:0)+(settings.rest?467:365)].join(' '))
+ if(mode!=='practice'&&!settings.only){
+  const inset=100
+  board.setAttribute('viewBox',[-extra-inset,data.split?-40:0,width+2*inset,data.split?510:470].join(' '))
+ }
+ board.setAttribute('aria-label',rods.length+' rods. White dot marks the answer units.')
+
+
+
+ 
+}
+
+
+function draw(before,after=before,m=null,t=1,show=false){
+ lastDraw=[before,after,m,t,show]
+ const f=Math.max(0,Math.min(1,(t-.32)/.38)),r=strokeTime(m,t),now=r<.999?before:after
+ const s=current()
+ let html=defs+`<rect x="${19-extra}" y="62" width="${722+2*extra}" height="285" rx="12" fill="#23493f" filter="url(#shadow)"/><rect x="${35-extra}" y="79" width="${690+2*extra}" height="250" rx="3" fill="#fffcf1"/>`
+ for(const {x,k,p} of rods){
+  const focus=data.div&&s?.qDigit&&(!m||m.bank==='main')&&k==='right'&&p>=s.place&&10**p<=s.start.right
+  const source=focus||s?.pair&&(k==='right'&&p===4+s.pair[0]||k==='left'&&p===4+s.pair[1])
+  const a=digit(before[k],p),b=digit(after[k],p),active=source||m?.p===p&&m.bank===k||m?.partner?.p===p&&m.partner.bank===k||m?.fingers?.some(a=>a.p===p&&a.bank===k)
+  if(data.div&&s?.qDigit&&!m&&k==='main'&&p===s.place)html+=`<rect x="${x-pitch/2+2}" y="79" width="${pitch-4}" height="250" fill="#fae6d6"/>`
+  if(active)html+=`<rect x="${x-pitch/2+2}" y="79" width="${pitch-4}" height="250" fill="${source?'#fae6d6':'#fae6d6'}"/>`
+  html+=`<rect x="${x-4}" y="79" width="8" height="250" fill="#ab9978"/><text text-anchor="middle" x="${x}" y="19" fill="${p===4&&k==='main'?'#087366':'#687d77'}" font-size="15" font-weight="600">${rodName(p)}</text><text text-anchor="middle" x="${x}" y="47" font-size="22" font-weight="650" fill="${digit(now[k],p)||active?'#086657':'#acb7b2'}">${digit(now[k],p)}</text>`
+  for(let i=0;i<5;i++){
+   let y=Y(a,i)+(Y(b,i)-Y(a,i))*r,on=i?i<=digit(now[k],p)%5:digit(now[k],p)>=5
+   const target=outline,tm=target?.move
+   const hit=target&&tm.bank===k&&tm.p===p&&i===contact(target)
+   html+=`<g ${interactive?`data-bead="${i}" data-bank="${k}" data-place="${p}"`:''} transform="translate(${x} ${y}) scale(${1+(pitch-76)/105} 1)"><path d="M-29 0L-15 -12Q-13 -13 13 -13L16 -12L29 0L15 12Q12 13 -13 13L-16 12Z" fill="${on?active?'#da5633':'#317565':'#cdbfa3'}"/><path d="M-28 0H28L15 11H-15Z" fill="#421900" opacity=".13"/><path d="M-18 -6L-12 -10H10" stroke="white" opacity=".45" stroke-width="2" fill="none"/>${hit?'<rect x="-33" y="-13" width="66" height="26" fill="transparent" rx="10" stroke="#c34708" stroke-width="3.5"/><path d="M-48 -6L-37 0L-48 6Z" fill="#c34708"/>':''}</g>`
+  }
+ }
+
+ for(const {k,name,start,end} of banks){
+  const first=rods[start].x,last=rods[end].x
+  if(start)html+=`<rect x="${first-pitch/2-16}" y="76" width="8" height="255" fill="#23493f"/>`
+  if(name)html+=`<rect x="${first-pitch/2}" y="-37" width="${last-first+pitch}" height="34" rx="8" fill="${k==='main'?'#096858':'#e7eeea'}"/><text x="${(first+last)/2}" y="-14" text-anchor="middle" font-weight="650" fill="${k==='main'?'#fff':'#31564f'}" font-size="${start===end?14:18}">${name}</text>`
+ }
+ html+=`<rect x="${32-extra}" y="155" width="${696+2*extra}" height="20" fill="#23493f"/><circle cx="${X(4)}" cy="165" r="6.3" fill="#fffdf2"/>`
+ const transfers=m?.fingers?m.fingers.map(a=>a.exchange):[m?.exchange||outline?.move.exchange]
+ if(settings.arrows)for(const e of new Set(transfers.filter(Boolean))){
+  const x=X(e.p,e.bank)-pitch/2
+  html+=`<g transform="translate(${x} 39) scale(${e.sign} 1)"><path d="M22 0H-22M-14 -6L-22 0L-14 6" fill="none" stroke="#ae530c" stroke-linecap="round" stroke-width="3"/></g>`
+ }
+
+ board.innerHTML=html
+ $('value').textContent=numberText(now.main/S)
+ $('remain').textContent=data.div?fmt(now.right)+' left':''
+ hands3(m,before,after,t,show)
+}
+const defs='<defs><filter id="shadow" x="-40%" y="-40%" width="190%" height="200%"><feDropShadow dy="3" stdDeviation="2" flood-opacity=".16"/></filter></defs>'
+const examples=['1764 ÷ 37','3','7','23','4 + 3','8 + 7','12 − 7','999 + 1','3 × 2','12 × 3','43 × 21','437 × 123','6 ÷ 3','7 ÷ 3','84 ÷ 3','102 ÷ 3','782 ÷ 23','1764 ÷ 37']
+function divisionWords(s){
+ const b=Number(data.b),d=s.qDigit,w=10**s.place,groups=fmt(d*w),amount=fmt(s.amount)
+ const n=Math.floor(s.start.right/w),whole=fmt(s.start.right),scale=fmt(w)
+ const head=Math.floor(n/10),lead=Number(data.b[0]),front=Math.floor(n/10**(data.b.length-1))
+ const guess=Math.min(9,Math.floor(front/lead))
+ const tail=s.start.right%w
+ const bridge=s.place>4?whole+' is '+n+' '+places[s.place]+(tail?' plus '+fmt(tail):'')+'. '+(s.place===5?'We’re counting in tens.':'We’re counting in '+places[s.place]+'.'):s.place===4?'Now count how many groups of '+b+' fit into '+n+'.':'Use the '+places[s.place]+' column for the next part of the answer.'
+ const first=s.place>4
+  ?(head?head+' is smaller than '+b+', so take one more digit. ':'')+'Use '+n+' for now.'
+  :s.place===4?'Use all of '+whole+'. '+(head?head+' is less than '+b+'.':'')
+  :'There is less than one full group left. Count the '+places[s.place]+' in '+whole+' and use the first '+n+' of them.'
+ const estimate=data.b.length===1?'Count by '+b+' until the next group would go past '+n+'.':
+ 'For a first guess, ignore the last '+(data.b.length===2?'digit':(data.b.length-1)+' digits')+' of both numbers. '+front+' ÷ '+lead+' gives '+Math.floor(front/lead)+' whole groups.'+(Math.floor(front/lead)>9?' We only have room for one digit, so start with 9.':'')
+ const tries=[]
+ for(let g=guess;g>=d;g--)tries.push({g,product:g*b,over:g*b-n})
+ const check=tries.map(t=>t.g+' × '+b+' = '+t.product+(t.over>0?', which is '+t.over+' too much.':'. That leaves '+(-t.over)+', less than '+b+'.')).join(' ')
+ const placement=s.place>4?(s.place===5?'We used the tens, so the '+d+' goes in the tens column.':(s.place-4)+' digits are still on the right, so the '+d+' goes in the '+places[s.place]+' column.')+' That means '+groups+' groups of '+b+'.'
+ :s.place===4?'There are no more digits on the right. Put '+d+' in the units column.':'Put '+d+' in the '+places[s.place]+' column. That adds '+groups+' to the answer.'
+ const unit=s.place>4?(s.place===5?'We’re still dividing by '+b+'. The '+fmt(b*w)+' is what you need for ten groups of '+b+'. '+groups+' groups are '+d+' lots of ten, so '+groups+' × '+b+' is the same as '+d+' × '+fmt(b*w)+'.':'Here, each 1 stands for '+scale+' groups of '+b+'.'):''
+ const take=groups+' × '+b+' = '+amount+'. Take '+amount+' from '+whole+' and you have '+fmt(s.end.right)+' left.'
+ const rest=s.end.right
+ const end=rest===0?'Nothing is left, so we’re done.':rest<b*S&&!data.decimal?'There’s less than '+b+' left, so we can’t make another whole group.':''
+ return {n,b,d,groups,amount,bridge,first,estimate,tries,check,placement,unit,take,end}
+}
+const nameBank=k=>k==='right'?(data.div?'Left over':'Number'):k==='left'?(data.div?'Divide by':'Times'):data.multi?'Total':'Answer'
+const transfer=e=>e.sign>0?'Carry from '+places[e.p]+' to '+places[e.p+1]:'Borrow from '+places[e.p+1]+' for '+places[e.p]
+function moveText(z){
+ const m=z.move
+ const hand=(isLeft(m)?'Left ':'Right ')+m.who.toLowerCase()
+ const bead=m.upper?'top bead':Math.abs(m.k)+' lower bead'+(Math.abs(m.k)>1?'s':'')
+ return (m.transfer?(m.transfer.sign>0?'Carry · ':'Borrow · '):'')+hand+' · '+bead+(m.up?' ↑':' ↓')
+}
+function delta(z){
+ const k=z.move.bank,d=z.to[k]-z.from[k]
+ return fmt(z.from[k])+(d>0?' + ':' − ')+fmt(Math.abs(d))+' = '+fmt(z.to[k])
+}
+function purpose(s){
+ if(s.setup)return 'Put '+data.b+' on the left and '+data.a+' on the right. Keep the middle clear for the answer.'
+ if(!s.moves.length)return data.div?data.a+' contains no full groups of '+data.b+'.':data.multi?'Multiplying by zero gives zero.':'Zero means no beads touch the bar.'
+ if(s.pair)return s.hint
+ if(data.div)return divisionWords(s).placement
+ if(s.events.length)return s.events[0].explain
+ return s.title+' · '+s.action+'.'
+}
+function explain(s,index){
+ const rows=[],add=(title,...lines)=>lines.forEach(line=>rows.push([title,line]))
+ const z=s.moves[index],m=z?.move
+ if(s.setup){
+  add('Where do they go?','Put '+data.b+' on the left.','Put '+data.a+' on the right.','The middle holds the answer.')
+ }else if(!z)add('Why zero?',purpose(s))
+ else if(s.pair){
+  const [i,j]=s.pair
+  if(i)add('Read the first number','The '+s.x+' in '+data.a+' means '+fmt(s.x*10**(4+i))+'.')
+  if(j)add('Read the second number','The '+s.y+' in '+data.b+' means '+fmt(s.y*10**(4+j))+'.')
+  add('Why add '+fmt(s.amount)+'?',s.hint,'Add that part to the middle.',fmt(s.before)+' + '+fmt(s.amount)+' = '+fmt(s.n))
+  add('Which parts count?','Use each pair of digits once.')
+  add('Where does it go?',i+j?'Count '+(i+j)+' places left from the dot.':'Start at the white dot.','Put the last digit in the '+places[4+i+j]+' column.')
+ }else if(s.qDigit){
+  const a=divisionWords(s),p=s.place,n=a.n,b=a.b,w=10**p
+  const head=Math.floor(n/10),lead=Number(data.b[0]),front=Math.floor(n/10**(data.b.length-1))
+  if(p>=4){
+   if(head)add('Where do I start?',head+' is smaller than '+b+'.')
+   add('Where do I start?',head?'Take one more digit. Use '+n+'.':'Start with '+n+'.')
+  }else add('Where do I start?','Count the '+places[p]+' in '+fmt(s.start.right)+'.','Use '+n+' for this step.')
+  if(data.b.length>1)add('Make a first guess','Try '+front+' ÷ '+lead+'.','That gives '+Math.floor(front/lead)+' whole groups.')
+  if(Math.floor(front/lead)>9)add('One digit at a time','The largest digit is 9. Try that first.')
+  for(const t of a.tries)add(t.over>0?'That’s '+t.over+' too much':'That fits',t.g+' × '+b+' = '+t.product)
+  if(p>4){
+   add('Why '+a.groups+'?',fmt(s.start.right)+' has '+n+' whole '+places[p]+'.','The '+a.d+' goes in the '+places[p]+' column.','That means '+a.groups+' groups of '+b+'.')
+   add('Why '+fmt(b*w)+'?',fmt(w)+' groups of '+b+' use '+fmt(w*b)+'.','We’re still dividing by '+b+'.',a.groups+' groups are '+a.d+' lots of '+fmt(w)+'.',a.groups+' × '+b+' = '+a.d+' × '+fmt(b*w))
+  }else add('Which column?','Put '+a.d+' in the '+places[p]+' column.')
+  add('How much do we use?',a.groups+' × '+b+' = '+a.amount)
+  add('What’s left?',fmt(s.start.right)+' − '+a.amount+' = '+fmt(s.end.right))
+  if(s.end.right&&s.end.right<b*S&&!data.decimal)add('Why stop?',fmt(s.end.right)+' is too little for one more group.')
+  add('Check the answer',fmt(s.n)+' × '+b+' + '+fmt(s.end.right)+' = '+data.a)
+ }else add('What changes?',s.combined?s.title+'.':s.title+' on the '+places[m.p]+' rod.',fmt(s.before)+' → '+fmt(s.n))
+ if(m){
+  const e=m.exchange
+  if(e){
+   const a=e.sign>0,w=10**e.p
+   const start=rows.length
+   add(a?'Why carry?':'Why borrow?',a?e.x+' + '+e.amt+' won’t fit on one rod.':'We only have '+e.x+' here. We need '+e.amt+'.',e.amt+' and '+(10-e.amt)+' make 10.',(a?'Remove ':'Add ')+fmt((10-e.amt)*w)+' here.',(a?'Add ':'Remove ')+fmt(10*w)+' one rod to the left.')
+   if(index||!s.qDigit)rows.unshift(...rows.splice(start))
+  }
+  if(z.rule.toLowerCase().includes('small')){
+   const other=s.moves.filter(a=>a.move.bank===m.bank&&a.move.p===m.p).find(a=>a.move.upper!==m.upper&&a.rule===z.rule)?.move
+   if(other&&other.bank===m.bank&&other.p===m.p){
+    const d=Math.abs(m.upper?other.k:m.k),up=(m.upper?m:other).k>0
+    add('Why use the five?',d+' and '+(5-d)+' make 5.',up?'Bring the five bead down.':'Push the five bead up.',(up?'Take away ':'Put back ')+d+' lower bead'+(d===1?'':'s')+'.')
+   }
+  }
+  add('What’s this bead worth?','Each '+(m.upper?'top':'lower')+' bead here counts as '+fmt(10**m.p*(m.upper?5:1))+'.',delta(z))
+  add('Why this finger?',m.who==='Thumb'&&!m.up?'The thumb moves the lower beads away from the bar.':m.upper?'The index finger moves the top bead.':m.up?'Your thumb lifts the lower beads.':'Your index finger pushes them down.')
+ }
+ return rows
+}
+const chapters=[["Read the beads",[["Start at zero","1","all",null],["Move a stack","3","all",null],["The top bead is worth five","7","all",null],["Ones, tens and hundreds","203","all",null],["To the right of the dot","2.5","all",null]]],["Add",[["When the beads are free","2 + 2","last",null],["Small friends make 5","4 + 3","last","small"],["Big friends make 10","8 + 7","last","big"],["When two swaps are needed","6 + 7","last","both"]]],["Subtract",[["Take beads away","4 − 2","last",null],["Use five to take away three","7 − 3","last","small"],["Borrow from the left","12 − 7","last","big"],["Borrow across a zero","100 − 1","last",null]]],["Multiply",[["Where the numbers go","12 × 3","setup",null],["Multiply one part at a time","12 × 3","all",null],["When both numbers have tens","43 × 21","all","grid"],["A carry during multiplication","437 × 123",4,"grid"]]],["Divide",[["Where the numbers go","7 ÷ 3","setup",null],["What stays behind","7 ÷ 3","all","groups"],["Start with the biggest place","84 ÷ 3","all",null],["Estimate, then check","1764 ÷ 37",0,"trial"],["Finish with the ones","1764 ÷ 37",1,null],["Leave a place empty","408 ÷ 4","all",null]]]]
+const textGuide=[
+[
+ ['An abacus writes numbers with beads.|Each stick is called a rod.|Find the white dot on the middle bar.|That rod counts ones.|A gap on both sides means zero.|Push one bead up to make 1.',
+ 'Beads against the bar count.|Beige beads are resting.|On a real abacus, look for the gaps.'],
+ ['You can move several beads at once.|Count three beads down from the bar.|Push the third bead up with your thumb.',
+ 'The other two slide up with it.|All three count as one stack.'],
+ ['The top bead is worth 5.|To make 7, start with 5.|Then add two lower beads.',
+ 'Your thumb lifts the lower beads.|Your index finger does the other moves.'],
+ ['One rod can show 0 through 9.|The next rod to the left counts tens.|One more step left gives you hundreds.|For 203, leave the tens empty.',
+ 'The dot marks the ones, also called units.|Here, the left hand handles tens and up.|The right hand handles ones and smaller parts.'],
+ ['Go right from the dot for tenths.|Ten tenths make one whole.|Five tenths make a half.|Show 2 ones and 5 tenths.',
+ 'Picture a decimal point after the ones.|The next rod after tenths counts hundredths.']
+],[
+ ['There are 2 beads at the bar.|Two more are free.|Slide them up to make 4.',
+ 'Try the simplest move first.|For 23, add 20 first.|Then add 3 on the ones rod.'],
+ ['You need to add 3 to 4.|All four lower beads are in use.|So add 5 instead.|That’s 2 too many. Give 2 back.',
+ 'Small friends are pairs that make 5.|The small friend of 3 is 2.|Both moves stay on the same rod.'],
+ ['You need to add 7 to 8.|15 won’t fit on one rod.|Take away 3 ones.|Then add 1 ten on the left.',
+ 'Big friends are pairs that make 10.|The big friend of 7 is 3.|Adding 10 and taking away 3 adds 7.|That step to the left is called a carry.'],
+ ['To add 7, take away 3 and add 10.|But there’s only one lower bead in use.|Take away 5 and put back 2.|Now add the ten.',
+ '7 and 3 are big friends.|3 and 2 are small friends.|You used both pairs in one sum.']
+],[
+ ['There are 4 beads at the bar.|To take away 2, push 2 down.|Use your index finger.',
+ 'Push the higher of the two beads.|Moving away from the bar takes value away.'],
+ ['7 is a five and two ones.|You can’t take 3 ones away directly.|Take away 5 instead.|Put 2 back to make 4.',
+ '3 and 2 make 5.|They’re small friends.|Here you use them to take away 3.'],
+ ['You have 12 and want to take away 7.|There are only 2 ones.|Borrow a ten from the left.|Ten minus seven leaves 3.|Add those 3, then remove the ten.',
+ 'To add 3, add 5 and give 2 back.|You’ll briefly see 15.|Remove the ten you borrowed to get 5.'],
+ ['You need to take 1 from 100.|The ones and tens are empty.|One hundred gives you ten tens.|One of those tens gives you ten ones.|Leave 9 ones and 9 tens.|Remove the hundred you used.',
+ 'The arrows show where the value comes from.|Start moving the beads on the right.|Read the answer after the last move.']
+],[
+ ['We want three copies of 12.|Put 3 on the left.|Put 12 on the right.|Keep the middle clear for the answer.',
+ 'Read each section as its own number.|Look for “Ones” above each section.|The white dot marks the answer’s ones.'],
+ ['Split 12 into 10 and 2.|Three lots of 2 make 6.|Three lots of 10 make 30.|Add both parts in the middle.',
+ 'Think of 3 × 2 as 2 + 2 + 2.|There are no new friend pairs here.|Use the familiar pairs when you add.'],
+ ['Start with the 3 in 43.|Multiply it by 20, then by 1.|Do the same with the 40.|Add each of the four answers once.',
+ 'A ten times a ten makes a hundred.|So 40 × 20 gives you 8 hundreds.|The 8 goes two rods left of the dot.'],
+ ['The middle already holds 3,861.|The highlighted 3 means 30.|The highlighted 2 means 20.|30 × 20 adds 600.|Take away 400, then add 1,000.',
+ 'There are 8 hundreds already.|8 hundreds plus 6 makes 14 hundreds.|Leave 4 hundreds and carry 1 thousand.']
+],[
+ ['You have 7 things.|You want groups of 3.|Put the group size on the left.|Put what you have on the right.|Count the groups in the middle.',
+ 'The 3 on the left stays put.|Each group uses 3 from the right.'],
+ ['Two groups of 3 use 6.|Three groups would need 9.|You only have 7.|Write 2 in the middle.|Take 6 from the right.',
+ 'The 1 left over is called the remainder.|Check by adding it back.|2 × 3 + 1 = 7.'],
+ ['84 is 8 tens and 4 ones.|Two groups of 3 tens fit into 8 tens.|Put 2 in the tens column.|That means 20 groups of 3.|Take away 60. You have 24 left.|That makes 8 more groups.',
+ '20 groups plus 8 groups makes 28.|Check by multiplying 28 by 3.'],
+ ['17 is smaller than 37.|Take one more digit. Now you have 176.|For a first guess, try 17 ÷ 3.|That suggests 5.|5 × 37 is 185. That’s too much.|4 × 37 is 148. That fits.|We used 176 tens, so 4 means 40.|Take 40 × 37 from 1,764.',
+ 'We’re still dividing by 37.|Ten groups of 37 use 370.|Forty groups are four lots of ten.|That’s why 40 × 37 equals 4 × 370.'],
+ ['You have 40 groups and 284 left.|Eight more groups would need 296.|Seven need 259. That fits.|Add 7 to the answer.|Take 259 from the right.',
+ '25 is too little for one more group.|Check by putting it all back together.|47 × 37 + 25 = 1,764.'],
+ ['Four hundreds make 100 groups of 4.|Take away 400. Only 8 is left.|Ten more groups would need 40.|Leave the tens rod clear.|The 8 makes 2 groups.',
+ 'An empty rod still holds a place.|Read the answer as 102.|Putting 2 in the tens would give 120.']
+]]
+function contact(z){
+ const m=z.move
+ return m.upper?0:m.up?digit(z.to[m.bank],m.p)%5:digit(z.to[m.bank],m.p)%5+1
+}
+// Orthographic hand renderer. Each digit has three articulated segments.
+// Project the curved surfaces into a local depth buffer, then light their normals.
+const handCanvas=$('hands'),ctx=handCanvas.getContext('2d')
+const clamp=(n,lo=0,hi=1)=>Math.min(hi,Math.max(lo,n))
+function ease(n){n=clamp(n);return n*n*(3-2*n)}
+const mix=(a,b,t)=>a+(b-a)*t
+const size=410,center=size/2;let px=1.75
+const surface=document.createElement('canvas')
+surface.width=surface.height=size
+const ink=surface.getContext('2d'),pixels=ink.createImageData(size,size)
+const heightMap=new Float32Array(size*size),tag=new Uint8Array(size*size)
+function strokeTime(m,t){
+ if(m?.sync)return ease((t-.36)/.29)
+ return m?.who==='Thumb'?ease((t-.43)/.21):ease((t-.355)/.30)
+}
+function pose(right,amount,thumb,tilt,stroke,down,press,finger=1){
+ const parts=[]
+ const rotate=([x,y,z])=>{
+  const c=Math.cos(tilt),s=Math.sin(tilt)
+  return [x*c-z*s,y,z*c+x*s]
+ }
+ function span(a,b,r1,r2,id){parts.push([rotate(a),rotate(b),r1,r2,id])}
+ const bases=[[-24,-25,1],[-7,-29,2],[10,-26,1],[25,-18,-2]]
+ const lengths=[[30,20,16],[33,23,17],[31,21,16],[24,16,14]]
+ let tip
+ for(let f=0;f<4;f++){
+  let start=bases[f],rad=[8.3,8.6,8.1,7.1][f]
+  let point=!thumb&&f===finger-1,curl=amount*(point?0:1)
+  const spread=[-.17-amount*.06,-.035,.092,.23][f]*(1-curl*.93)
+  const bend=[.09+.05*f,.26+.08*f,.44+.09*f]
+  let lastR=rad*1.08
+  for(let i=0;i<3;i++){
+   const angle=mix(bend[i],point?([-.11,.20,.43][i]+[.32,.90,1.12][i]*(down?stroke:1-stroke)+press*[.06,.11,.17][i]):(finger>1&&!thumb?[.36+f*.05,.94+f*.06,1.38+f*.06]:[.52+f*.065,1.54+f*.08,2.35+f*.08])[i],amount)
+   const len=lengths[f][i],d=len*Math.cos(angle)
+   const end=[start[0]+d*Math.sin(spread),start[1]-d*Math.cos(spread),start[2]-len*Math.sin(angle)]
+   const endR=rad*[.95,.87,.81][i]
+   span(start,end,lastR,endR,f+1)
+   if(point&&i===2)tip=rotate([end[0],end[1]+endR*(down?.12:-.88),end[2]])
+   start=end;lastR=endR
+  }
+ }
+ const pointer=tip;let joint=[-19,24,-6]
+ const baseAngles=[-.97,-.77,-.39],aim=[-.94+stroke*.17,-.63+stroke*.51,-.34+stroke*.45],rest=[-.59,.04,.41]
+ for(let i=0;i<3;i++){
+  const a=mix(baseAngles[i],thumb?aim[i]:rest[i],amount)
+  const b=mix([.21,.22,.36][i],thumb?[.56-stroke*.19,.92-stroke*.59,1.27-stroke*.88][i]:[.46,.83,1.24][i],amount)
+  const l=[32,25,20][i],d=l*Math.cos(b)
+  let end=[joint[0]+Math.sin(a)*d,joint[1]-Math.cos(a)*d,joint[2]-l*Math.sin(b)]
+  span(joint,end,[15,11.3,9.6][i],[11.3,9.6,8.4][i],5)
+  joint=end
+ }
+ if(thumb)tip=rotate([joint[0],joint[1]-7.4,joint[2]])
+ return {parts,tip,thumbTip:rotate([joint[0],joint[1]-7,joint[2]])}
+}
+function renderHand(parts,tilt,active,power){
+ const h=heightMap,c=tag,w=size
+ h.fill(-200);c.fill(0)
+ const put=(i,z,id,k)=>{
+  const a=h[i],d=Math.abs(z-a)
+  if(z>a)c[i]=id
+  if(d<k)h[i]=Math.max(a,z)+(k-d)*(k-d)/(4*k)
+  else if(z>a)h[i]=z
+ }
+ // Cross sections of the palm, heel and forearm.
+ const rings=[[-36,2,1,-7],[-33,17,5,-7],[-28,27,8,-5],[-21,32,10,-2],[-10,34,12,0],[4,34,14,0],[18,32,15,-1],[32,27,13,-1],[45,24,12,0],[61,25,13,1],[95,29,16,2],[114,31,17,3]]
+ let j=1
+ const co=Math.cos(tilt),si=Math.sin(tilt)
+ for(let y=Math.ceil(center-36*px);y<center+114*px;y++){
+  const v=(y-center)/px
+  while(rings[j][0]<v)j++
+  const a=rings[j-1],b=rings[j],u=(v-a[0])/(b[0]-a[0])
+  const f=i=>mix(a[i],b[i],u)
+  const width=f(1),depth=f(2),offset=f(3)
+  const radius=Math.hypot(width*co,depth*si),slope=(width*width-depth*depth)*si*co/(radius*radius)
+  for(let x=Math.ceil(center+px*(offset-radius));x<center+px*(offset+radius);x++){
+   const dx=(x-center)/px-offset
+   h[y*w+x]=slope*dx+width*depth/radius*Math.sqrt(Math.max(0,1-dx*dx/(radius*radius)))
+  }
+ }
+ // The projected depth of a tapered capsule is the envelope of the spheres along it.
+ for(const [a,b,r,R,id] of parts){
+  const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],dr=R-r
+  const den=dx*dx+dy*dy-dr*dr
+  const x0=Math.max(0,Math.floor(center+px*Math.min(a[0]-r,b[0]-R))),x1=Math.min(w-1,Math.ceil(center+px*Math.max(a[0]+r,b[0]+R)))
+  const y0=Math.max(0,Math.floor(center+px*Math.min(a[1]-r,b[1]-R))),y1=Math.min(w-1,Math.ceil(center+px*Math.max(a[1]+r,b[1]+R)))
+  for(let y=y0;y<=y1;y++){
+   const v=(y-center)/px-a[1]
+   for(let x=x0;x<=x1;x++){
+    const u=(x-center)/px-a[0]
+    const proj=u*dx+v*dy+r*dr
+    let t=den>0?proj/den:0
+    const D=r*r-u*u-v*v
+    if(den>0){
+     const reach=D+proj*t
+     if(reach<0)continue
+     t+=dz*Math.sqrt(reach/(den*(den+dz*dz)))
+    }
+    t=clamp(t)
+    const q=D+t*(2*proj-den*t)
+    if(q<0)continue
+    const at=y*w+x
+    put(at,a[2]+dz*t+Math.sqrt(q),id,c[at]===0?8:c[at]===id?3.5:1.4)
+   }
+  }
+ }
+ const out=pixels.data
+ out.fill(0)
+ for(let y=1;y<w-1;y++){
+  const fade=1-ease(((y-center)/px-33)/37)
+  if(!fade&&!(active&32))continue
+  for(let x=1;x<w-1;x++){
+   const i=y*w+x,z=h[i];if(z<-140)continue
+   const nx=(h[i-1]-h[i+1])*px/2,ny=(h[i-w]-h[i+w])*px/2
+   const nz=1/Math.sqrt(1+nx*nx+ny*ny)
+   const light=clamp((-.53*nx-.56*ny+.65)*nz)
+   const rim=(1-nz)**3
+   let shade=0
+   for(const k of [8,-8,8*w,-8*w,4*w+5,-4*w-5])shade+=clamp((h[i+k]-z)/14)
+   const l=light*61+rim*27+16*nz-shade*10
+   const glow=c[i]===5?ease((Math.abs((x-center)/px)-20)/21):ease((20-(y-center)/px)/23)
+   let hot=(active&(1<<c[i]))?power*glow:0
+   const offset=4*i
+   out[offset]=mix(91+l,199+l*.76,hot)
+   out[offset+1]=mix(106+l,100+l*.98,hot)
+   out[offset+2]=mix(115+l,59+l*.94,hot)
+   out[offset+3]=255*(c[i]===5?1:fade)*(1-power*(1-hot)*.06)
+  }
+ }
+ ink.putImageData(pixels,0,0)
+}
+// One rod, two contacts. The wrist stays to the outside of the rod.
+// Fit the index and thumb pads to the moving edges of their bead groups.
+function dualPose(side,actions,before,after,phase,stroke){
+ const top=actions.find(a=>a.upper),bottom=actions.find(a=>!a.upper)
+ const a=digit(before,top.p),b=digit(after,top.p)
+ const contactY=(m,i)=>mix(Y(a,i),Y(b,i),stroke)+(m.up?13:-13)
+ let hi=contactY(top,0),lo=contactY(bottom,bottom.up?b%5:b%5+1)
+ let bx=X(top.p,top.bank),span=lo-hi
+ if(settings.only){
+  bx=380+side*84
+  const mid=206+(hi+lo-400)*.32
+  span=60+span*.32;hi=mid-span/2;lo=mid+span/2
+ }
+ const scale=settings.only?1.38:clamp(.93+span*.002,.98,1.42)
+ const palmX=bx+side*75*scale,palmY=(hi+lo)/2+22*scale
+ const q=pose(side,1,false,0,stroke,!top.up,0,1)
+ const rest=pose(side,settings.only?.56:0,false,-.13,0,false,0).parts
+ const high=[0,[-24,-25,1]]
+ const low=[12,[-19,24,-6]]
+ for(const [start,base,pad,sign] of [[...high,hi,top.up?1:-1],[...low,lo,bottom.up?1:-1]]){
+  const lower=start===low[0]
+  const target=[-75,(pad-palmY)/scale+sign*(lower?7:5.8),-14]
+  const joints=[base,[lower?-42:-45,mix(base[1],target[1],.36)+(lower?10:-12),4],[-65,mix(base[1],target[1],.74)+(lower?8:-9),0],target]
+  for(let j=0;j<3;j++)q.parts[start+j]=[joints[j],joints[j+1],...q.parts[start+j].slice(2)]
+ }
+ const parts=q.parts.map((part,i)=>part.map((v,j)=>j>1?v:v.map((n,k)=>mix(rest[i][j][k],n,phase))))
+ return {parts,roll:mix(-.13,0,phase),mask:(1<<(high[0]/3+1))|(1<<(low[0]/3+1)),amount:phase,x:mix(!settings.only?bx+side*43:380+side*105,palmX,phase),y:mix(settings.only?295:365,palmY,phase),s:mix(settings.only?1.35:.79,scale,phase),rot:mix(-.12,0,phase)}
+}
+function hands3(first,from,to,t,show){
+ const before=from[first?.bank??'main'],after=to[first?.bank??'main']
+ const view=board.viewBox.baseVal,rect=board.getBoundingClientRect()
+ if(!rect.width)return
+ const dpr=Math.min(2,devicePixelRatio||1),scale=Math.min(rect.width/view.width,rect.height/view.height)*dpr
+ const cw=Math.round(rect.width*dpr),ch=Math.round(rect.height*dpr)
+ if(handCanvas.width!==cw||handCanvas.height!==ch){handCanvas.width=cw;handCanvas.height=ch}
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cw,ch)
+ if(!settings.hands||(!show&&!settings.rest&&!settings.only))return
+ ctx.translate(cw/2-380*scale,ch/2-(view.y+view.height/2)*scale);ctx.scale(scale,scale)
+ px=1.75
+ for(const side of [-1,1]){
+  let q
+  const link=show&&animation?.link
+  if(link&&(link.last&&t<.31||link.next&&t>.73)){
+   const prev=t<.31
+   const a=prev?link.last:link.now,b=prev?link.now:link.next
+   const f=ease(prev?.5+.5*t/.31:.5*(t-.73)/.27)
+   const sample=(z,t)=>handPose(side,z.move,z.from[z.move.bank],z.to[z.move.bank],t,true,false)
+   const src=sample(a,.73),dest=sample(b,.315)
+   q={...f<.5?src:dest}
+   for(const key of ['x','y','rot','s','amount','roll'])q[key]=mix(src[key],dest[key],f)
+   q.y+=12*Math.sin(Math.PI*f)
+   q.amount*=1-.55*Math.sin(Math.PI*f)
+   q.parts=src.parts.map((part,n)=>part.map((value,k)=>k<2?value.map((v,i)=>mix(v,dest.parts[n][k][i],f)):value))
+  }else q=handPose(side,first,before,after,t,show,true)
+  const {parts,roll,thumb,finger,amount,x,y,s,rot}=q
+  if(!settings.rest&&!amount&&!settings.only)continue
+  renderHand(parts,roll,q.mask??(1<<(thumb?5:finger)),amount)
+  ctx.save();ctx.translate(x,y);ctx.scale(side*s,s);ctx.rotate(rot)
+  ctx.globalAlpha=settings.rest||settings.only?1:amount
+  ctx.shadowColor='rgba(20,44,41,.26)';ctx.shadowBlur=scale*6;ctx.shadowOffsetY=scale*4
+  ctx.drawImage(surface,-center/px,-center/px,size/px,size/px)
+  ctx.restore()
+ }
+}
+function handPose(side,first,before,after,t,show,guide){
+ const phase=ease(t/.315)*ease((1-t)/.265)
+
+  const activeMoves=show?(first?.fingers||[first]).filter(a=>a&&(isLeft(a)?-1:1)===side):[]
+  if(activeMoves.length===2)return dualPose(side,activeMoves,before,after,phase,strokeTime(first,t))
+  const m=activeMoves[0]
+  const stroke=strokeTime(first,t),down=!m?.up,press=ease((t-.23)/.12)*ease((.76-t)/.1)
+  const active=show&&m&&(side===-1)===isLeft(m)
+  
+  const thumb=active&&m.who==='Thumb',amount=active?phase:0
+  const finger=m?.finger||1
+  const roll=mix(-.13,thumb?-.37:finger>1?.21:-.55,amount)
+  const {parts,tip,thumbTip}=pose(side,amount,thumb,roll,stroke,down,press,finger)
+  let x=380+side*106,y=365,rot=-.12,s=.79
+  if(first&&!settings.only){
+   const p=first.positions?.[side]
+   const near=X(first.p,first.bank)+side*pitch
+   x=clamp(p!=null?X(p,first.bank):near,38-extra,722+extra)+side*43
+   y=373
+  }
+  if(settings.only){
+   const curl=active?phase:0
+   const angle=-.25+.18*curl*(down?1:-1)
+   const flex=pose(side,.56+.44*curl,thumb,angle,stroke,down,press,finger)
+   return {parts:flex.parts,roll:angle,thumb,finger,amount,x:380+side*(104+10*curl),y:295-curl*(32+(down?1-stroke:stroke)*40),rot:-.12+.15*curl,s:1.35}
+  }
+  if(active){
+   const i=m.upper?0:m.up?digit(after,m.p)%5:digit(after,m.p)%5+1
+   const bx=X(m.p,m.bank),dir=m.up?-1:1,by=mix(Y(digit(before,m.p),i),Y(digit(after,m.p),i),stroke)-dir*(down?10:13)
+   const edge=Math.min(bx,760-bx)+extra<120
+   rot=mix(rot,edge?(thumb?.16:.09):thumb?-.07-.11*stroke:-.38+.085*stroke,amount)
+   s=mix(s,edge?.82:1.02,amount)+.025*Math.sin(phase*Math.PI)
+   x=mix(x,bx+side*(down?13:0)-side*s*(tip[0]*Math.cos(rot)-tip[1]*Math.sin(rot)),amount)+side*15*Math.sin(amount*Math.PI)
+   y=mix(y,by+(down?-7:5)*(1-press)-s*(tip[0]*Math.sin(rot)+tip[1]*Math.cos(rot)),amount)-23*Math.sin(Math.PI*amount)
+   ctx.save();ctx.globalAlpha=guide&&!settings.only?amount:0;ctx.strokeStyle='#a33b23';ctx.lineWidth=2.7;ctx.lineCap='round'
+   ctx.translate(bx-(33+(pitch-76)*.36)*side,by+dir*15);ctx.scale(1,dir)
+   ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(0,10);ctx.lineTo(-5,4);ctx.moveTo(0,10);ctx.lineTo(5,4);ctx.stroke();ctx.restore()
+  }
+  return {parts,roll,thumb,finger,amount,x,y,s,rot}
+}
+const settings={hands:true,arrows:true,speed:1,rest:true,level:0,hide:false,get only(){return mode==='calc'&&this.hide}}
+function saveView(){
+ try{localStorage.setItem('abacus.view.v1',JSON.stringify([settings.speed,settings.rest]))}catch{}
+}
+try{
+ const [speed,rest]=JSON.parse(localStorage.getItem('abacus.view.v1')||'[]')
+ if([.5,1,1.5,2,4,6,8].includes(speed))settings.speed=speed
+ if(typeof rest==='boolean')settings.rest=rest
+
+}catch{}
+let mode='watch',data,session,outline=null,interactive=false,task=null,focusMove=null,whyPage=-1,frame=0,animation=null,pending=0
+let visitedCalc=false,sessions={},observer=new ResizeObserver(()=>{if(lastDraw&&!$('desk').hidden&&!animation)draw(...lastDraw)})
+observer.observe($('scene'))
+const topics=chapters.flatMap(([name,items],c)=>items.map(([title,expr,pick,art],p)=>({title,expr,pick,art,c,p,name})))
+const current=()=>focusMove?.s||null
+const seq=groups=>groups.flatMap((s,n)=>s.moves.map((z,k)=>({s,n,k,z})))
+const numberText=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:4})
+const methods=[
+ ['Step by step','One finger at a time. Both hands shift.'],
+ ['Finger coordination','Thumb and index together on one rod.'],
+ ['Full coordination','Both hands can move together.']
+]
+function strength(){return mode==='calc'?settings.level:0}
+// Group only strokes from the same operand, partial product or division step.
+// Within each rod maintain the original arithmetic order. An upper and a
+// lower contact may be made together only when they form one digit change.
+// Keep the original arithmetic order. Pair two neighboring changes only
+// within one phase, allowing a carry or borrow to use the next higher rod.
+function handPlan(rows,emit,head,level){
+ const units=[]
+ for(const row of rows){
+  const m=row.z.move
+  if(units.at(-1)?.m.changeId===m.changeId)units.at(-1).rows.push(row)
+  else units.push({m,rows:[row]})
+ }
+ // Assign the hands before deciding how many contacts to play together.
+ function plan(assignments){
+  const positions=Object.fromEntries(assignments.map(([unit,side])=>[side,unit.m.p]))
+  const contacts=assignments.map(([unit,side])=>unit.rows.map(r=>({...r,side,positions,paired:level>0&&unit.rows.length===2})))
+  if(level===2)emit(contacts.flat())
+  else if(level===1)contacts.forEach(emit)
+  else contacts.flat().forEach(contact=>emit([contact]))
+ }
+ for(let i=0;i<units.length;){
+  const current=units[i],next=units[i+1],a=current.m,b=next?.m
+  const carry=b?.transfer&&b.p===a.p+1
+  const independent=b&&a.p>b.p&&!a.exchange&&!b.exchange
+  if(carry||independent){
+   const side=carry?1:-1
+   plan([[current,side],[next,-side]])
+   i+=2
+  }else{
+   const helper=a.transfer||a.bank==='left'||(head.qDigit&&a.bank==='main')
+   plan([[current,helper?-1:1]])
+   i++
+  }
+ }
+}
+function arrange(s,level){
+ if(s.arranged===level)return
+ if(!s.base)s.base=s.groups
+ s.idx=0;s.arranged=level;s.groups=s.base
+ const individual=new Map()
+ const chunks=[]
+ for(const g of s.base){
+  const kind=/^(Set|Add|Subtract) /.exec(g.title)?.[1]
+  const last=chunks.at(-1)
+  if(kind&&last?.kind===kind)last.groups.push(g)
+  else chunks.push({kind,groups:[g]})
+ }
+ s.groups=chunks.map(({kind,groups})=>{
+  const head=groups[0],tail=groups.at(-1),many=groups.length>1
+  const title=many?kind+' '+fmt(Math.abs(tail.end.main-head.start.main)):head.title
+  const stage={...head,title,combined:many,end:tail.end,n:tail.n,events:groups.flatMap(g=>g.events),moves:[]}
+  let state=head.start
+  const phases=[]
+  for(const g of groups)for(const z of g.moves){
+   const m=z.move,part=m.bank
+   if(phases.at(-1)?.part!==part)phases.push({part,rows:[]})
+   phases.at(-1).rows.push({g,z})
+  }
+  function emit(contacts){
+   const beat={}
+   for(const {z,side,positions,paired} of contacts){
+    const from=state,m={...z.move,side,positions}
+    if(paired)m.who=m.upper?'Index finger':'Thumb'
+    state={...from,[m.bank]:from[m.bank]+m.k*(m.upper?5:1)*10**m.p}
+    const planned={...z,move:m,from,to:state,n:state[m.bank],beat}
+    if(z.desc)planned.desc=z.desc.replace(/^(Left|Right) /,side<0?'Left ':'Right ')
+    if(!level)individual.set(z,planned)
+    stage.moves.push(planned)
+   }
+  }
+  for(const {rows} of phases)handPlan(rows,emit,head,level)
+  return stage
+ })
+ // Watch and Practice link explanations to the original digit groups.
+ if(!level)s.groups=s.base.map(g=>({...g,moves:g.moves.map(z=>individual.get(z))}))
+ s.moves=seq(s.groups)
+}
+function batchAt(idx,limit=Infinity,level=strength(),rows=session.moves){
+ const first=rows[idx]
+ if(!first)return null
+ if(!level)return {z:first.z,len:1,text:moveText(first.z)}
+ const contacts=[]
+ for(let i=idx;i<Math.min(limit,rows.length);i++){
+  const row=rows[i],m=row.z.move
+  if(row.s!==first.s||row.z.beat!==first.z.beat)break
+  contacts.push(m)
+ }
+ const fingers=contacts
+ const len=fingers.length
+ const move={...fingers[0],fingers,sync:len>1,exchange:fingers.find(m=>m.exchange)?.exchange}
+ const z={from:first.z.from,to:rows[idx+len-1].z.to,move}
+ let text=moveText(z)
+ if(len>1){
+  const both=fingers.some(a=>a.side!==move.side)
+  if(both){
+   const transfer=fingers.find(a=>a.transfer)
+   const change=side=>fingers.filter(a=>a.side===side).reduce((v,a)=>v+a.k*(a.upper?5:1)*10**a.p,0)
+   const signed=n=>(n>0?'+':'−')+fmt(Math.abs(n))
+   text='Left '+signed(change(-1))+' · Right '+signed(change(1))
+   if(transfer)text=(transfer.transfer.sign>0?'Carry':'Borrow')+' · '+text
+  }else text=(move.side<0?'Left':'Right')+' index '+(move.up?'↑':'↓')+' + thumb '+(fingers[1].up?'↑':'↓')
+ }
+ return {z,len,text}
+}
+function batches(level=strength(),rows=session.moves){
+ const arr=[]
+ for(let i=0;i<rows.length;){const b=batchAt(i,Infinity,level,rows);arr.push({...b,start:i});i+=b.len}
+ return arr
+}
+function previousIndex(){
+ const rows=batches()
+ return rows.filter(b=>b.start<session.idx).at(-1)?.start??0
+}
+function techniques(){
+ if(mode!=='calc')return
+ const box=modal('Choose a technique')
+ const intro=document.createElement('p');intro.className='small'
+ intro.textContent=(session.setup?'Set up ':'')+data.equation+' · Choose a row to play from the start.'
+ box.append(intro)
+ const choices=document.createElement('div');choices.className='motionLevels'
+ box.append(choices)
+ methods.forEach(([name,hint],i)=>{
+  const sample={groups:session.base,d:data}
+  arrange(sample,i)
+  const count=batches(i,sample.moves).length
+  const b=button('method'+i,'',()=>{
+   settings.level=i
+   session.idx=0;openMode('calc')
+   if(session.moves.length)playMove(true)
+  },'motionChoice')
+  b.setAttribute('aria-pressed',strength()===i)
+  b.innerHTML='<span>'+(i+1)+' · '+name+'<small>'+hint+'</small></span><em>'+(count+(count===1?' move':' moves'))+'</em>'
+  choices.append(b)
+ })
+ box.append(item('How competitors move','Clips and guides →',study))
+}
+function addSettings(box){
+ if(mode!=='calc')return
+ box.append(item('Technique',methods[strength()][0]+' →',techniques))
+ const only=button('handsOnly','',()=>{
+  settings.hide=!settings.hide
+  if(settings.hide)settings.hands=true
+  document.body.classList.toggle('only',settings.only)
+  layout();if(lastDraw)draw(...lastDraw)
+  options()
+ },'switch')
+ only.setAttribute('role','switch');only.setAttribute('aria-checked',settings.only)
+ only.innerHTML='<span>Hide abacus</span><i></i>'
+ box.append(only)
+}
+function study(){
+ const box=modal('How competitors move')
+ const rows=[
+ ['On the board','The left hand stays near the frame. The right hand works the beads.','OO-vm3tPkhA',8],
+ ['Two hands','The fingers curve over nearby rods. Both hands shift as they work.','DrIXlQfG1aQ',8],
+ ['Writing and flicking','The right hand holds a pencil. The left hand opens and curls.','y3e2DNXMq1A',48],
+ ['In the air','Watch how high each player holds their hands.','GWwRpLp3cyA',9],
+ ['Moving together','The left hand waits one place higher to help with carries.','https://www.aph.org/app/uploads/2022/03/The-Abacus-Made-Easy.pdf#page=25',0],
+ ['In this calculator','At every level, the hands shift to the digits you need.',null,0]]
+ let i=0
+ function page(){
+  const [heading,words,id,time]=rows[i]
+  box.replaceChildren()
+  const h=document.createElement('h3'),p=document.createElement('p')
+  h.textContent=heading;p.textContent=words;box.append(h,p)
+  if(id){
+   const a=document.createElement('a')
+   a.href=time?'https://www.youtube.com/watch?v='+id+'&t='+time+'s':id;a.target='_blank';a.rel='noopener noreferrer'
+   a.textContent=time?'Watch from 0:'+String(time).padStart(2,'0')+' ↗':'Read the guide ↗';a.style.color='#086657';box.append(a)
+  }
+  const back=button('','Back',()=>{i--;page()});back.disabled=!i
+  const nav=group(back,button('',i===rows.length-1?'Done':'Next →',()=>{if(++i===rows.length)techniques();else page()},'primary'))
+  nav.style.marginTop='24px';box.append(nav)
+ }
+ page()
+}
+function makeSession(expr,topic=null,dec=false,setup=false){
+ const d=lesson(expr,dec),pick=topic?.pick
+ let groups=setup||pick==='setup'?[d.setup]:pick==='last'?[d.steps.at(-1)]:typeof pick==='number'?[d.steps[pick]]:d.steps
+
+
+ const moves=seq(groups)
+ const entry={d,topic,groups,moves,idx:0,setup:!!(setup||pick==='setup'),pad:0}
+ arrange(entry,0)
+ return entry
+}
+function openMode(id){
+ halt();close();mode=id
+ document.body.classList.toggle('only',settings.only)
+ $('technique').hidden=mode!=='calc'
+ $('technique').textContent=methods[strength()][0]+' ⌄'
+ whyPage=-1;outline=null;lastDraw=null
+ for(const el of document.querySelectorAll('nav button'))el.setAttribute('aria-pressed',el.dataset.mode===mode)
+ $('desk').hidden=id==='practice'&&!task;$('picker').hidden=!$('desk').hidden
+ if($('desk').hidden)return menu()
+ session=mode==='practice'?task.session:sessions[id]
+ data=session.d
+ if(mode!=='practice')arrange(session,strength())
+ padding=session.pad;layout();paint()
+}
+function button(id,text,action,cls='pill',aria=''){
+ const b=document.createElement('button')
+ if(id)b.id=id
+ b.className=cls;b.textContent=text;b.onclick=action
+ if(aria){b.setAttribute('aria-label',aria);b.title=aria}
+ return b
+}
+const group=(...nodes)=>{const el=document.createElement('div');el.className='group';el.append(...nodes);return el}
+function foot(left,center,right){
+ center.classList.add('center')
+ $('foot').replaceChildren(left,center,right)
+}
+function close(){if($('modal').open)$('modal').close()}
+function modal(title){
+ if(animation&&!animation.paused){
+  const was=animation;togglePlay()
+  if(mode==='practice')$('modal').addEventListener('close',()=>{if(was===animation&&animation.paused)togglePlay()},{once:true})
+ }
+ clearTimeout(pending)
+ $('dialogTitle').textContent=title
+ const c=$('inside');c.replaceChildren()
+ if(!$('modal').open)$('modal').showModal()
+ $('modal').scrollTop=0
+ return c
+}
+$('close').onclick=close
+$('modal').onclick=e=>{if(e.target===$('modal')&&(e.offsetX<0||e.offsetY<0||e.offsetX>e.target.clientWidth||e.offsetY>e.target.clientHeight))close()}
+function item(name,sub,fn,active=false){
+ const b=button('', '',fn,'item'+(active?' active':''))
+ for(const text of [name,sub]){const span=document.createElement('span');span.textContent=text;b.append(span)}
+ return b
+}
+function chooseTopic(t){
+ sessions.watch=makeSession(t.expr,t)
+ openMode('watch')
+}
+function library(){
+ const box=modal('What do you want to see?')
+
+ chapters.forEach(([label],c)=>{
+  const section=document.createElement('details'),head=document.createElement('summary')
+  head.textContent=label;section.append(head);section.open=session.topic?.c===c
+  topics.filter(t=>t.c===c).forEach(t=>section.append(item(t.title,t.expr,()=>chooseTopic(t),session.topic===t)))
+  box.append(section)
+ })
+}
+function edit(){
+ const box=modal('Enter your numbers')
+ box.innerHTML='<form id="edit"><input id="expr" maxlength="55" aria-label="Calculation" placeholder="Try 8 + 7" autocomplete="off"><button class="primary">Show →</button></form><p id="error" role="alert"></p><div class="eyebrow">Examples</div><div id="samples" class="row"></div><p class="small">Use +, −, × or ÷. A single number works too.</p>'
+ $('expr').value=session.d.equation
+ const submit=val=>{
+  try{sessions.calc=makeSession(val);openMode('calc')}catch(e){$('error').textContent=e.message}
+ }
+ $('edit').onsubmit=e=>{e.preventDefault();submit($('expr').value)}
+ for(const val of ['99','6789','6789 − 99','6789 + 21','342','4 + 3','8 + 7','12 − 7','437 × 123','1764 ÷ 37'])$('samples').append(button('',val,()=>submit(val)))
+ $('expr').focus();$('expr').select()
+}
+function calcTimeline(){
+ const box=modal('Moves')
+ const list=batches()
+ const p=document.createElement('p');p.className='small'
+ p.textContent=methods[strength()][0]+' · '+list.length+(list.length===1?' move':' moves')
+ box.append(p)
+ if(data.setup&&!session.setup)box.append(item('Set the numbers','Play →',()=>{sessions.calc=makeSession(data.equation,null,data.decimal,true);openMode('calc');playMove(true)}))
+ let prev=null
+ for(const [i,b] of list.entries()){
+  const g=session.moves[b.start].s
+  if(g!==prev){
+   const head=document.createElement('p');head.className='small'
+   head.textContent=(g.hint||g.title)+(g.events.length?' · '+g.events.length+(g.events[0].sign>0?' carry':' borrow')+(g.events.length===1?'':g.events[0].sign>0?'':'s'):'')
+   if(g.events.length>1&&g.events[0].sign>0)head.textContent=head.textContent.replace(/carry$/,'carries')
+   box.append(head);prev=g
+  }
+  const bank=b.z.move.bank
+  box.append(item((i+1)+'. '+b.text,fmt(b.z.to[bank]),()=>{close();seek(b.start);playMove()},session.idx===b.start))
+ }
+ box.append(item(session.setup?'Finish setup':'See the answer','→',()=>{close();seek(session.moves.length)}))
+}
+function timeline(){
+ if(mode==='calc')return calcTimeline()
+
+ const c=modal('Steps')
+ if(mode==='watch')c.append(item('All demonstrations','Browse →',library),item('Use these numbers','Calculator →',()=>{visitedCalc=true;sessions.calc=makeSession(data.equation);openMode('calc')}))
+ 
+ const transfers=session.groups.flatMap(s=>s.events)
+ if(transfers.length){
+  const text=document.createElement('p');text.className='small'
+  const count=transfers.length
+  text.textContent=count+(transfers[0].sign>0?(count===1?' carry':' carries'):(count===1?' borrow':' borrows'))
+  c.append(text)
+ }
+ let count=0
+ session.groups.forEach((s,i)=>{
+  const start=count
+  const head=s.setup?'Set the numbers':s.hint||s.title
+  const row=item((i+1)+'. '+head,s.events.length?s.events.length+(s.events[0].sign>0?(s.events.length===1?' carry':' carries'):(s.events.length===1?' borrow':' borrows')):fmt(s.n),()=>{close();seek(start);playMove(false,start+s.moves.length)},focusMove?.s===s)
+  c.append(row)
+  if(s.moves.length>1){
+   const d=document.createElement('details'),h=document.createElement('summary')
+   h.className='small';h.textContent=s.moves.length+' finger moves';d.append(h)
+   s.moves.forEach((z,k)=>d.append(item(places[z.move.p],delta(z),()=>{close();seek(start+k);playMove(false,0,true)},session.idx===start+k)))
+   c.append(d)
+  }
+  count+=s.moves.length
+ })
+ c.append(item('See the answer',fmt(session.groups.at(-1).n),()=>{close();seek(session.moves.length)}))
+}
+function options(){
+ const box=modal('Settings')
+ addSettings(box)
+ const row=document.createElement('div');row.className='row'
+ row.id='speeds';const speed=document.createElement('p');speed.textContent='Playback speed'
+ for(const n of [.5,1,1.5,2,4,6,8])row.append(button('',n+'×',()=>{settings.speed=n;saveView();options()},'pill'+(n===settings.speed?' selected':'')))
+ box.append(speed,row)
+ const controls=group()
+ controls.style.margin='20px 0'
+ const minus=button('less','−',()=>resize(-1),'circle','Remove two rods'),plus=button('more','+',()=>resize(1),'circle','Add two rods')
+ minus.disabled=session.pad<=0;plus.disabled=rods.length>=21
+ controls.append(minus,document.createTextNode(rods.length+' rods'),plus);box.append(controls)
+ function resize(v){session.pad+=v;padding=session.pad;layout();if(lastDraw)draw(...lastDraw);options()}
+ for(const [key,label] of [['hands','Show hands'],['arrows','Carry and borrow arrows']]){
+  const toggle=button(key+'Toggle','',()=>{
+   settings[key]=!settings[key]
+   if(!settings.hands){settings.hide=false;document.body.classList.remove('only')}
+   layout();if(lastDraw)draw(...lastDraw)
+   options()
+  },'switch')
+  toggle.setAttribute('role','switch');toggle.setAttribute('aria-checked',settings[key])
+  toggle.innerHTML='<span>'+label+'</span><i></i>'
+  box.append(toggle)
+ }
+ if(settings.hands)box.append(item('Hands at rest',settings.rest?'Visible':'Hidden',()=>{settings.rest=!settings.rest;saveView();layout();if(lastDraw)draw(...lastDraw);options()}))
+ if(mode==='calc'&&data.div)box.append(item(data.decimal?'Use whole groups':'Continue into decimals','→',()=>{sessions.calc=makeSession(data.equation,null,!data.decimal);openMode('calc')}))
+ if(mode!=='practice')box.append(item('Start again','↻',()=>{close();seek(0)}),item('How to use the board','→',help))
+}
+function help(){
+ const c=modal('The basics')
+ const tips=['The white dot marks the ones.','Beads against the bar count.','A top bead is worth five lower beads.','Tap the heading to change the example.','Tap the step count to replay a move.','Use × and ÷ with whole numbers.','You can use up to 11 whole digits.']
+ let i=0
+ const render=()=>{c.replaceChildren();const p=document.createElement('p');p.textContent=tips[i];c.append(p,group(button('','Back',()=>{i--;render()}),button('',i===tips.length-1?'Done':'Next →',()=>{if(++i===tips.length)close();else render()},'primary')));c.querySelector('button').disabled=i===0}
+ render()
+}
+function message(text,state=''){
+ const f=mode==='calc'&&session.idx<session.moves.length?session.moves[session.idx]:null
+ const op=$('operation')
+ op.hidden=!f
+ if(f){
+  const {s,z}=f
+  if(s.setup)op.textContent=(z.move.bank==='left'?'Left · '+data.b:'Right · '+data.a)
+  else if(s.qDigit)op.textContent=z.move.bank==='main'?'Answer · '+s.qDigit+' in the '+places[s.place]:'Remainder · '+fmt(s.start.right)+' − '+fmt(s.amount)
+  else op.textContent=s.hint||s.title
+ }
+
+ $('sentence').textContent=text;$('sentence').className=state
+}
+function title(label,text,action,progress,onProgress){
+ $('label').hidden=mode==='calc';$('label').textContent=label;$('title').textContent=text;$('title').onclick=action
+ $('title').className=text.length>18?'long':''
+ $('title').title=mode==='watch'?'Choose a demonstration':mode==='calc'?'Edit calculation':'Choose a game'
+ $('progress').textContent=progress;$('progress').onclick=onProgress
+}
+function directBead(z){
+ const m=z.move
+ return (m.up?'Raise ':'Lower ')+(m.upper?'the top bead':Math.abs(m.k)+' lower bead'+(Math.abs(m.k)>1?'s':''))+'.'
+}
+function direct(f){
+ const {z,s,k}=f,m=z.move,unit=10**m.p,sign=m.k>0,amount=fmt(unit*Math.abs(m.k)*(m.upper?5:1))
+ if(m.transfer&&m.transfer.last===k)return (m.transfer.sign>0?'Carry 1 to the ':'Take 1 from the ')+places[m.p]+' column.'
+ if(s.setup)return 'Place '+digit(s.end[m.bank],m.p)+' in the '+places[m.p]+' column on the '+m.bank+'.'
+ if(s.qDigit&&m.bank==='main')return k===0?'Put '+s.qDigit+' in the '+places[s.place]+' column.':directBead(z)
+ if(s.pair&&k===0)return s.hint+'. Add '+numberText(s.amount/S)+'.'
+ if(s.qDigit&&m.bank==='right'&&s.moves[k-1]?.move.bank==='main')return 'Take '+fmt(s.amount)+' from '+fmt(s.start.right)+'.'
+ if(m.exchange)return (sign?'Add ':'Take away ')+amount+' on the '+places[m.p]+' rod.'
+ if(!m.upper&&Math.abs(m.k)>1)return (sign?'Push ':'Slide ')+Math.abs(m.k)+' lower beads '+(m.up?'up.':'down.')
+ return 'Move the '+(m.upper?'top':'lower')+' bead '+(m.up?'up.':'down.')
+}
+function prepare(){
+ const {moves,idx}=session
+ focusMove=moves[Math.min(idx,moves.length-1)]||null
+ return {f:focusMove,finished:idx===moves.length,now:idx?moves[idx-1].z.to:session.groups[0].start}
+}
+function motionProgress(beats,idx){
+ return beats.length?'Move '+Math.min(beats.filter(b=>b.start<idx).length+1,beats.length)+' of '+beats.length:'Steps'
+}
+function paint(){
+ if(mode==='practice')return practicePaint()
+ interactive=false;outline=null
+ const {f,finished,now}=prepare(),{topic:t,idx,moves,groups}=session
+ const beats=batches(),pair=finished?null:batchAt(idx)
+ document.body.classList.toggle('result',finished&&mode==='calc')
+ const label=t?t.title:session.setup?'Setup':data.div?'Division':data.multi?'Multiplication':'Calculator'
+ const display=t&&!data.op?'Make '+numberText(t.expr):session.setup?'Set up '+data.equation:data.equation
+ title(label,display,mode==='watch'?library:edit,mode==='calc'||groups.length===1?motionProgress(beats,idx):'Step '+(f?f.n+1:1)+' of '+groups.length,timeline)
+ let cue=finished?session.setup?'The numbers are in place.':data.div?fmt(now.main)+' groups. '+fmt(now.right)+' left.':(t&&typeof t.pick==='number'?'The total is ':'The answer is ')+fmt(now.main)+'.':direct(f)
+ if(t&&!idx&&!finished){
+  cue=({0:'Push one bead up to the bar.',1:'Push the third bead up.',2:'Move the top bead down for 5.',3:'Start with 2 hundreds.',4:'Put 2 in the ones column.',5:'Push two more beads up.',6:'Add 5 first. Then give back 2.',7:'Take away 3 ones.',8:'Take away 5 first.',9:'Push two lower beads down.',10:'Take away 5 first.',11:'Add 3 ones before you borrow.',12:'Start by making 9 ones.'})[topics.indexOf(t)]||cue
+ }
+ if(mode==='calc'&&pair)cue=pair.text
+ 
+ message(cue)
+ $('insight').hidden=true;$('caption').hidden=false
+ const back=button('back','←',()=>seek(previousIndex()),'circle','Previous move')
+ back.disabled=idx===0
+ const auto=button('autoplay',finished?'↻':'▶',()=>{if(finished)seek(0);playMove(true)},'circle',finished?'Watch again':'Play')
+ const why=button('why','Why?',()=>{whyPage=0;paint()},'pill')
+ const practice=strength()?button('restart','Replay',()=>{seek(0);playMove(true)},'quiet'):button('try','Try it',()=>tryMove(session,mode),'quiet')
+ const next=button('next',finished?(mode==='watch'?'Next topic →':session.setup?'Calculate →':'Restart'):'Next →',()=>{
+  if(!finished)return playMove(false)
+  if(mode==='watch')return chooseTopic(topics[(topics.indexOf(t)+1)%topics.length])
+  if(session.setup){sessions.calc=makeSession(data.equation,null,data.decimal);return openMode('calc')}
+  seek(0)
+ },'primary')
+ foot(group(back,auto),group(why),group(...(f?[practice,next]:[next])))
+ if(f&&whyPage>=0)renderWhy(f)
+ if(!f)why.onclick=()=>help()
+ draw(now,now,finished?null:pair?.z.move)
+}
+function renderWhy(f){
+ const {s,k}=f
+ const rows=explain(s,k)
+ const pair=batchAt(session.idx)
+ if(pair?.len>1){
+  const m=pair.z.move
+  // Explain the result of the complete motion, not a hidden intermediate total.
+  for(const row of rows)if(row[1]===delta(f.z))row[1]=delta(pair.z)
+  const details=(m.fingers||[m,m.partner]).map(a=>{
+   const name=(a.side<0?'Left ':'Right ')+a.who.toLowerCase()
+   const bank=data.split?({left:'Left',main:'Middle',right:'Right'}[a.bank])+' · ':''
+   const value=Math.abs(a.k)*10**a.p*(a.upper?5:1)
+   return [bank+places[a.p],name+' '+(a.up?'↑':'↓')+'   '+(a.k>0?'+':'−')+fmt(value)]
+  })
+  const together=m.fingers.some(a=>a.transfer)?'The left hand helps with the next higher place.':
+   new Set(m.fingers.map(a=>a.p)).size>1?'The hands work on separate rods.':'The index moves the top bead. The thumb moves the lower beads.'
+  rows.unshift(['Together',pair.text],['Why together?',together],...details)
+ }
+ if(strength()>0){
+  rows.unshift([methods[strength()][0],methods[strength()][1]])
+ }
+ if(session.topic){
+  const {c,p,title}=session.topic
+  const extra=textGuide[c][p].join('|').split('|').map(x=>[title,x])
+  if(!session.idx)rows.unshift(...extra);else rows.push(...extra)
+ }
+ whyPage=clamp(whyPage,0,rows.length-1)
+ const [heading,info]=rows[whyPage]
+ const box=$('insight')
+ box.hidden=false;$('caption').hidden=true
+ box.innerHTML='<div class="eyebrow">'+heading+'</div><p>'+info+'</p>'
+ if(heading==='Which parts count?'&&s.pair){
+  const digits=v=>[...v].map((n,i)=>n*10**(v.length-i-1)).filter(Boolean)
+  const xs=digits(data.a),ys=digits(data.b)
+  box.innerHTML+='<div class="table"><table><tr><th>×</th>'+ys.map(y=>'<th>'+y+'</th>').join('')+'</tr>'+xs.map(x=>'<tr><th>'+x+'</th>'+ys.map(y=>'<td class="'+(x===s.x*10**s.pair[0]&&y===s.y*10**s.pair[1]?'hot':'')+'">'+x*y+'</td>').join('')+'</tr>').join('')+'</table></div>'
+ }
+ const b=button('back','←',()=>{whyPage--;paint()},'circle','Previous explanation')
+ const closeWhy=button('why','Done',()=>{whyPage=-1;paint()},'pill')
+ const more=button('next',whyPage===rows.length-1?'Back to board':'Next →',()=>{whyPage=whyPage===rows.length-1?-1:whyPage+1;paint()},'primary')
+ const quick=rows.findIndex(([q])=>/^Why [0-9]+\?$/.test(q)&&q==='Why '+fmt(+data.b*10**s.place)+'?')
+ const links=group(b)
+ if(quick>=0&&heading!==rows[quick][0])links.append(button('shortcut',rows[quick][0],()=>{whyPage=quick;paint()},'quiet'))
+ foot(links,group(closeWhy),group(more))
+}
+function halt(){
+ cancelAnimationFrame(frame);clearTimeout(pending);animation=null
+}
+function seek(i){
+ halt();whyPage=-1;session.idx=clamp(i,0,session.moves.length);paint()
+}
+function togglePlay(){
+ if(!animation)return
+ animation.paused=!animation.paused
+ if($('pause'))$('pause').textContent=animation.paused?'Resume':'Pause'
+}
+function animate(z,finish,withHand=true,link=null){
+ halt()
+ const a=animation={paused:false,link}
+ let time=0,prev=performance.now()
+ const duration=withHand?(z.move.sync?1520:1840):235
+ const tick=now=>{
+  if(animation!==a)return
+  const dt=clamp(now-prev,0,70);prev=now
+  if(!a.paused){
+   time+=dt*(withHand?settings.speed:1)
+   draw(z.from,z.to,z.move,Math.min(1,time/duration),withHand)
+   if(time>=duration){animation=null;finish();return}
+  }
+  frame=requestAnimationFrame(tick)
+ }
+ frame=requestAnimationFrame(tick)
+}
+function playMove(auto=false,until=0,single=false,last=null){
+ halt()
+ if(session.idx>=session.moves.length)return
+ whyPage=-1;if(!last)paint();else{
+  prepare()
+  $('progress').textContent=mode==='calc'||session.groups.length===1?motionProgress(batches(),session.idx):'Step '+(focusMove.n+1)+' of '+session.groups.length
+ }
+ const packet=batchAt(session.idx,single?session.idx+1:until||Infinity,single?0:strength()),z=packet.z
+ message(packet.text)
+ foot(group(button('back','←',()=>seek(session.idx),'circle','Return to start of move')),group(button('pause','Pause',togglePlay,'pill')),group(button('next','Finish →',()=>seek(session.idx+packet.len),'primary')))
+ const nextIdx=session.idx+packet.len
+ const bridge=(auto||nextIdx<until)&&nextIdx<session.moves.length
+ const link={last,now:z,next:bridge?batchAt(nextIdx,until||Infinity).z:null}
+ animate(z,()=>{
+  session.idx+=packet.len
+  if(link.next)return playMove(auto,until,false,z)
+  paint()
+  if((auto||session.idx<until)&&session.idx<session.moves.length)pending=setTimeout(()=>playMove(auto,until),850/settings.speed)
+ },true,link)
+}
+$('options').onclick=options
+$('technique').onclick=techniques
+const lessonsForQuiz=[0,1,2,3,5,6,7,9,10,11,12,14,15,17,18,19,20,21]
+const buildTargets=[7,40,47,39,104,85,203,7.5,12.4,91.25]
+const games=[
+ ['Next move','Tap the bead that comes next.','Start quiz','quiz'],
+ ['Make the number','Move any bead to match the target.','Play','build'],
+ ['Find a friend','Find the missing part of 5 or 10.','Play','friends']
+]
+function art(type){
+ if(type==='build')return '<span style="color:var(--rust)">47</span>'
+ if(type==='friends')return '<span>7 + <span style="color:var(--rust)">?</span></span>'
+ return '<svg viewBox="0 0 160 100"><path d="M44 10v80M80 10v80M116 10v80" stroke="#b1a17e" stroke-width="4"/><path d="M24 36H136" stroke="#20483c" stroke-width="7"/><circle cx="80" cy="36" r="2.5" fill="white"/>'+[[44,19],[80,25],[116,19],[44,75],[80,48],[80,64],[116,75]].map(([x,y])=>'<path transform="translate('+x+' '+y+')" d="M-16 0L-7 -7H7L16 0L7 7H-7Z" fill="'+(x===80?'#d85835':'#c5b494')+'"/>').join('')+'</svg>'
+}
+function menu(){
+ $('picker').innerHTML='<div class="eyebrow">Practice</div><h1>Pick a game.</h1><div class="cards"></div>'
+ games.forEach(([title,sub,action,id])=>{
+  const b=button(id,'',()=>startGame(id),'card')
+  b.innerHTML='<span class="art">'+art(id)+'</span><strong>'+title+'</strong><span class="small">'+sub+'</span><span class="link">'+action+' →</span>'
+  $('picker').querySelector('.cards').append(b)
+ })
+}
+function gameHome(){task=null;openMode('practice')}
+function startGame(kind,round=0,score=0,previous=null){
+ let session=makeSession('0')
+ task={kind,round,score,session,won:false,hint:false,mistake:false,history:[]}
+ if(kind==='quiz'){
+  session=task.session=makeSession(topics[lessonsForQuiz[round]].expr,topics[lessonsForQuiz[round]])
+  const k=(round===0?0:round%session.moves.length)
+  task.at=k
+ }else if(kind==='build'){
+  task.target=Math.round(buildTargets[round]*S)
+  task.now=previous||{main:0,left:0,right:0}
+ }else{
+  task.total=round<3?5:10
+  task.base=[2,4,3,7,2,6,8,5,1,9][round]
+  task.now={main:task.base*S,left:0,right:0}
+ }
+ openMode('practice')
+}
+function tryMove(source,from){
+ task={kind:'retry',session:source,from,at:Math.min(source.idx,source.moves.length-1),won:false,hint:false}
+ openMode('practice')
+}
+function finishTry(){
+ const {from,at}=task
+ sessions[from].idx=at+1;task=null;openMode(from)
+}
+function practicePaint(){
+ const q=task,quiz=['retry','quiz'].includes(q.kind)
+ const count=q.kind==='quiz'?lessonsForQuiz.length:10
+ interactive=!q.won&&q.kind!=='friends';outline=null
+ $('insight').hidden=true;$('caption').hidden=false
+ let words,heading,tag,now=q.now
+ focusMove=null
+ if(quiz){
+  const f=session.moves[q.at],z=f.z,m=z.move
+  focusMove=f;now=q.won?z.to:z.from
+  const k=m.bank,t=fmt(z.to[k])
+  tag=q.kind==='retry'?'Try it yourself':'Next move'
+  heading=data.equation
+  words=data.split?'Make '+t+' in the '+({main:'middle',left:'left section',right:'right section'}[k])+'.':'Make '+t+' in one move.'
+  if(q.hint&&!q.won){outline=z;words=moveText(z)}
+  if(q.won)words=delta(z)+'. '+'That’s it.'
+ }else if(q.kind==='build'){
+  tag='Make the number';heading='Make '+fmt(q.target)
+  words=q.won?'You made '+fmt(q.target)+' in '+q.history.length+' move'+(q.history.length===1?'':'s')+'.':'Tap a bead to move it.'
+  if(q.hint&&!q.won){
+   for(let p=6;p>=2;p--)if(digit(q.now.main,p)!==digit(q.target,p)){
+    words='Put '+digit(q.target,p)+' in the '+places[p]+' column.';break
+   }
+  }
+ }else{
+  tag='Find a friend';heading=q.base+' + '+(q.won?q.total-q.base:'?')+' = '+q.total
+  words=q.won?'They make '+q.total+'.':'Pick the missing number.'
+ }
+ title(tag,heading,gameHome,q.kind==='retry'?'Practice':(q.round+1)+' / '+count,gameHome)
+ if(q.kind==='retry'){
+  $('progress').textContent='Return';$('progress').onclick=()=>{const from=q.from;task=null;openMode(from)}
+ }
+ message(words,q.won?'success':'')
+ if(q.won){
+  const end=q.round===count-1
+  const again=button('reset','Retry',()=>{q.won=false;q.shown=false;q.hint=false;if(q.kind==='build')q.now=q.history.pop();if(q.kind==='friends')q.now={main:q.base*S,left:0,right:0};paint()},'quiet')
+  const done=button('next',q.kind==='retry'?'Continue →':end?'Results →':'Next →',()=>{
+   if(q.kind==='retry')return finishTry()
+   const score=q.score+(!q.mistake&&!q.shown?1:0)
+   if(end)return results(score,count)
+   startGame(q.kind,q.round+1,score,q.now)
+  },'primary')
+  foot(group(again),group(),group(done))
+ }else if(quiz){
+  const show=button('show','Show me',()=>answerQuiz(true),'pill');show.disabled=!!animation
+  foot(group(button('exitGame','← Games',gameHome,'quiet')),group(button('hint',q.hint?'Hide hint':'Hint',()=>{q.mistake=true;q.hint=!q.hint;paint()},'quiet')),group(show))
+ }else if(q.kind==='build'){
+  const undo=button('undo','Undo',()=>{q.now=q.history.pop();paint()},'pill')
+  undo.disabled=!q.history.length
+  foot(group(button('exitGame','← Games',gameHome,'quiet')),group(undo),group(button('hint','Hint',()=>{q.hint=true;q.mistake=true;paint()},'pill')))
+ }else{
+  const answer=q.total-q.base
+  const values=Array.from({length:q.total-1},(_,i)=>i+1).filter(x=>x!==answer)
+  const options=[answer,...Array.from({length:3},(_,i)=>values[(i+q.round)%values.length])].sort((x,y)=>x-y)
+  foot(group(button('exitGame','← Games',gameHome,'quiet')),group(),group(...options.map(n=>button('friend'+n,n,()=>friend(n),'circle'))))
+ }
+ draw(now)
+}
+function results(score,count){
+ const c=modal('Round complete')
+ const p=document.createElement('p')
+ p.textContent=score+' of '+count+' solved without help.'
+ c.append(p,group(button('','All games',gameHome),button('','Play again',()=>startGame(task.kind),'primary')))
+}
+function friend(n){
+ if(animation||task.won)return
+ const q=task
+ if(n+q.base!==q.total){q.mistake=true;return message(q.base+' + '+n+' makes '+(q.base+n)+'. Try again.','bad')}
+ const moves=seq(lesson(q.base+' + '+n).steps.slice(1))
+ function play(i){
+  const z=moves[i].z
+  message(delta(z))
+  animate(z,()=>{q.now=z.to;if(i+1<moves.length)return play(i+1);q.won=true;paint()})
+ }
+ play(0)
+}
+function answerQuiz(show){
+ if(animation||task.won)return
+ const z=session.moves[task.at].z
+ outline=null;interactive=false
+ if(show){task.mistake=true;task.shown=true}
+ message(moveText(z))
+ animate(z,()=>{
+  if(show){task.hint=true;paint();message('Now try the same move.');return}
+  task.won=true;paint()
+ })
+}
+function beadMove(state,k,p,i){
+ const n=state[k],d=digit(n,p),lo=d%5
+ const amount=i===0?(d>=5?-1:1):i<=lo?i-1-lo:i-lo
+ const delta=amount*(i?1:5)*10**p
+ const up=i?amount>0:amount<0
+ return {from:state,to:{...state,[k]:n+delta},move:{bank:k,p,k:amount,upper:i===0,up,who:i&&up?'Thumb':'Index finger'}}
+}
+function tapBead(el){
+ if(!interactive||animation||!el)return
+ const p=+el.dataset.place,k=el.dataset.bank,i=+el.dataset.bead
+ if(task.kind==='build'){
+  const z=beadMove(task.now,k,p,i)
+  task.hint=false;message(delta(z))
+  animate(z,()=>{task.history.push(task.now);task.now=z.to;task.won=task.now.main===task.target;paint()},false)
+ }else{
+  const z=session.moves[task.at].z,m=z.move
+  if(m.p===p&&m.bank===k&&contact(z)===i)return answerQuiz(false)
+  task.mistake=true
+  if(k!==m.bank)return message('Use the “'+nameBank(m.bank)+'” section.','bad')
+  const tried=beadMove(z.from,k,p,i)
+  const v=fmt(tried.to[k])
+  message('That makes '+v+'. '+(p!==m.p?'Try the '+places[m.p]+' rod.':'Try a different bead.'),'bad')
+ }
+}
+board.onclick=e=>tapBead(e.target.closest('[data-bead]'))
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{
+ const id=b.dataset.mode
+ if(id==='practice')return gameHome()
+ if(id===mode)return id==='watch'?library():edit()
+ openMode(id)
+ if(id==='calc'&&!visitedCalc){visitedCalc=true;edit()}
+}
+document.addEventListener('keydown',e=>{
+ if($('modal').open||$('desk').hidden||e.repeat)return
+ const id={ArrowLeft:'back',ArrowRight:'next',' ':animation?'pause':'autoplay'}[e.key]
+ if(id&&$(id)&&!(e.key===' '&&e.target.tagName==='BUTTON')){e.preventDefault();$(id).click()}
+})
+sessions.watch=makeSession('8 + 7',topics[7])
+sessions.calc=makeSession('1764 ÷ 37')
+openMode('watch')
+</script></html>
